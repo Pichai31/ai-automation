@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI AUTOMATION ASSISTANT — Intelligent Analysis & Automation Platform</title>
+
+  <!-- Tailwind CSS CDN for Responsive Utility Styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- SheetJS (XLSX) CDN for Real Excel (.xlsx, .xls, .csv) Read & Write -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <!-- Chart.js CDN for Real Interactive Data Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- PptxGenJS CDN for Real Microsoft PowerPoint (.pptx) Generation -->
+  <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+
+  <style>
+    /* ========================================================================
+       CUSTOM FUTURISTIC CYBER INTELLIGENCE & GLASSMORPHISM STYLES
+       ======================================================================== */
+    :root {
+      --bg-midnight: #030712;
+      --neon-cyan: #22d3ee;
+      --electric-blue: #3b82f6;
+      --violet-glow: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-midnight);
+      color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+
+    /* Glassmorphism Cards & Glow Effects */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.16);
+    }
+
+    .command-bar-glow {
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.2);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .command-bar-glow:focus-within {
+      border-color: #a78bfa;
+      box-shadow: 0 0 32px rgba(139, 92, 246, 0.35);
+    }
+
+    .nav-item-active {
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.22) 0%, rgba(59, 130, 246, 0.14) 55%, rgba(139, 92, 246, 0.14) 100%);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 2s infinite ease-in-out;
+    }
+
+    @media print {
+      aside, header, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .glass-panel {
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex relative selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Ambient Futuristic Lighting Orbs -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px]"></div>
+    <div class="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-violet-600/10 rounded-full blur-[140px]"></div>
+    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Real-Time Notification Toast Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- ========================================================================
+       1. PREMIUM GLASS SIDEBAR NAVIGATION
+       ======================================================================== -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 h-screen z-40 w-68 flex flex-col bg-slate-950/90 backdrop-blur-2xl border-r border-cyan-500/15 transition-all duration-300 -translate-x-full lg:translate-x-0">
+    <!-- Sidebar Brand Header -->
+    <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center shrink-0 shadow-[0_0_18px_rgba(6,182,212,0.45)]">
+          <i data-lucide="cpu" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="sidebar-label truncate">
+          <div class="text-xs font-bold tracking-wider text-white truncate">AI AUTOMATION</div>
+          <div class="text-[10px] font-mono text-cyan-400 truncate">ENTERPRISE CORE v5.0</div>
+        </div>
+      </div>
+      <button onclick="toggleSidebarCollapse()" class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-slate-800/70 transition-colors cursor-pointer" title="Collapse/Expand Sidebar">
+        <i id="collapse-icon" data-lucide="chevron-left" class="w-4 h-4"></i>
+      </button>
+      <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto py-3 px-2.5 space-y-1"></nav>
+
+    <!-- Sidebar Footer Engine Status -->
+    <div class="p-3 border-t border-slate-800/80">
+      <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center gap-2.5">
+        <span id="sidebar-status-dot" class="w-2.5 h-2.5 rounded-full shrink-0 bg-amber-400 shadow-[0_0_10px_#fbbf24]"></span>
+        <div class="sidebar-label truncate">
+          <div id="sidebar-status-text" class="text-[11px] font-semibold text-slate-200">LOCAL ENGINE READY</div>
+          <div id="sidebar-stats-text" class="text-[10px] text-slate-400 truncate">0 Files • 0 Rows</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       2. MAIN WORKSPACE CONTAINER
+       ======================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0 relative z-10">
+
+    <!-- Top Sticky Header Bar -->
+    <header class="sticky top-0 z-30 h-16 px-4 sm:px-6 bg-slate-950/80 backdrop-blur-xl border-b border-cyan-500/15 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-300">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span id="header-title" class="text-sm sm:text-base font-extrabold tracking-wider bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-300 bg-clip-text text-transparent truncate">
+              AI AUTOMATION ASSISTANT
+            </span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-cyan-500/10 border border-cyan-500/30 text-cyan-300">
+              HTML5 STANDALONE
+            </span>
+          </div>
+          <p id="header-subtitle" class="text-[11px] text-slate-400 hidden sm:block truncate">
+            INTELLIGENT ANALYSIS & AUTOMATION PLATFORM
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Live Status Pill + Language Switcher (TH / EN) -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div id="header-status-pill" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border bg-amber-950/50 border-amber-500/40 text-amber-300">
+          <span id="header-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="header-status-label">LOCAL ENGINE</span>
+        </div>
+
+        <div class="flex items-center bg-slate-900/90 border border-cyan-500/30 rounded-xl p-1">
+          <button id="btn-lang-th" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.4)]">
+            TH
+          </button>
+          <button id="btn-lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white">
+            EN
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content Viewport -->
+    <main id="main-viewport" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6"></main>
+  </div>
+
+  <!-- ========================================================================
+       3. DISCOVERY SOURCE INSPECTOR MODAL
+       ======================================================================== -->
+  <div id="discovery-modal" onclick="closeDiscoveryModal()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="max-w-2xl w-full rounded-3xl bg-slate-900 border border-cyan-500/40 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <span id="modal-disc-type" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-300"></span>
+        <button onclick="closeDiscoveryModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <h3 id="modal-disc-title" class="text-lg font-bold text-white"></h3>
+      <p id="modal-disc-summary" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto max-h-64">
+        <div id="modal-disc-source" class="text-[10px] font-mono text-slate-500 mb-1"></div>
+        <pre id="modal-disc-raw" class="text-xs font-mono text-cyan-200 whitespace-pre-wrap"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       4. APPLICATION JAVASCRIPT ENGINE (MODULAR VANILLA JS ARCHITECTURE)
+       ======================================================================== -->
+  <script>
+    // ========================================================================
+    // MODULE 1: DICTIONARY & TRANSLATIONS (THAI / ENGLISH)
+    // ========================================================================
+    const TRANSLATIONS = {
+      th: {
+        brandTitle: "AI AUTOMATION ASSISTANT",
+        brandSubtitle: "INTELLIGENT ANALYSIS & AUTOMATION PLATFORM",
+        heroDesc: "Your Intelligent AI Assistant — Analyze, Discover, Automate.",
+        nav: {
+          overview: "ภาพรวมระบบ (Overview)",
+          excelIntel: "AI Excel Intelligence",
+          assistant: "ผู้ช่วย AI Analyst (Chat)",
+          automation: "ศูนย์ควบคุมอัตโนมัติ (Automation)",
+          workflow: "เวิร์กโฟลว์ (Workflow Pipeline)",
+          analysis: "วิเคราะห์ตาราง (Data Inspector)",
+          detection: "การค้นพบอัจฉริยะ (Discoveries)",
+          graph: "กราฟความสัมพันธ์ (Graph)",
+          timeline: "ไทม์ไลน์เหตุการณ์ (Timeline)",
+          reports: "รายงาน AI (AI Reports)",
+          presentation: "สร้างสไลด์ (PowerPoint)",
+          logs: "บันทึกกิจกรรม (Activity Logs)",
+          settings: "ตั้งค่า API & ระบบ (Settings)"
+        },
+        quickCommands: [
+          "วิเคราะห์ข้อมูลทั้งหมด",
+          "ตรวจสอบความสัมพันธ์ระหว่างไฟล์",
+          "ค้นหาข้อมูลที่ซ้ำกัน",
+          "วิเคราะห์ Timeline",
+          "ตรวจหาข้อมูลผิดปกติ",
+          "สร้างรายงานวิเคราะห์",
+          "สร้าง PowerPoint Presentation"
+        ],
+        workflowSteps: {
+          import: "FILE IMPORT",
+          extract: "DATA EXTRACTION",
+          process: "DATA PROCESSING",
+          analyze: "AI ANALYSIS",
+          relation: "RELATIONSHIP DETECTION",
+          timeline: "TIMELINE GENERATION",
+          report: "AI REPORT",
+          export: "EXPORT PRESENTATION"
+        }
+      },
+      en: {
+        brandTitle: "AI AUTOMATION ASSISTANT",
+        brandSubtitle: "INTELLIGENT ANALYSIS & AUTOMATION PLATFORM",
+        heroDesc: "Your Intelligent AI Assistant — Analyze, Discover, Automate.",
+        nav: {
+          overview: "Overview",
+          excelIntel: "AI Excel Intelligence",
+          assistant: "AI Analyst Chat",
+          automation: "Automation Center",
+          workflow: "Workflow Pipeline",
+          analysis: "Data Inspector",
+          detection: "Smart Detection",
+          graph: "Relationship Graph",
+          timeline: "Timeline",
+          reports: "AI Reports",
+          presentation: "Presentation Generator",
+          logs: "Activity Logs",
+          settings: "API & System Settings"
+        },
+        quickCommands: [
+          "Analyze all data",
+          "Check cross-file relationships",
+          "Find duplicate records",
+          "Analyze Timeline",
+          "Detect data anomalies",
+          "Generate analytical report",
+          "Create PowerPoint Presentation"
+        ],
+        workflowSteps: {
+          import: "FILE IMPORT",
+          extract: "DATA EXTRACTION",
+          process: "DATA PROCESSING",
+          analyze: "AI ANALYSIS",
+          relation: "RELATIONSHIP DETECTION",
+          timeline: "TIMELINE GENERATION",
+          report: "AI REPORT",
+          export: "EXPORT PRESENTATION"
+        }
+      }
+    };
+
+    // ========================================================================
+    // MODULE 2: SAMPLE ENTERPRISE & MULTI-SHEET EXCEL DATASETS
+    // ========================================================================
+    const SAMPLE_ENTERPRISE_FILES = [
+      {
+        id: "file-1",
+        name: "cyber_access_logs.csv",
+        size: "4.2 KB",
+        records: [
+          { event_id: "EVT-101", user_id: "USR-882", ip: "192.168.1.45", action: "LOGIN_SUCCESS", timestamp: "2026-11-25 08:15:00", risk_score: 12 },
+          { event_id: "EVT-102", user_id: "USR-882", ip: "192.168.1.45", action: "EXPORT_DB_DUMP", timestamp: "2026-11-25 08:19:30", risk_score: 88 },
+          { event_id: "EVT-103", user_id: "USR-419", ip: "10.0.4.112", action: "API_KEY_CREATED", timestamp: "2026-11-25 09:40:12", risk_score: 45 },
+          { event_id: "EVT-104", user_id: "USR-882", ip: "192.168.1.45", action: "EXPORT_DB_DUMP", timestamp: "2026-11-25 08:19:30", risk_score: 88 },
+          { event_id: "EVT-105", user_id: "USR-901", ip: "172.16.0.8", action: "PRIVILEGE_ESCALATION", timestamp: "2026-11-26 02:14:05", risk_score: 96 }
+        ]
+      },
+      {
+        id: "file-2",
+        name: "employee_directory.json",
+        size: "2.8 KB",
+        records: [
+          { user_id: "USR-882", full_name: "Dr. Arin Vong", department: "AI Research", clearance: "LEVEL-4", status: "ACTIVE" },
+          { user_id: "USR-419", full_name: "Elena Rostova", department: "Cloud Infra", clearance: "LEVEL-5", status: "ACTIVE" },
+          { user_id: "USR-901", full_name: "Marcus Vance", department: "External Contractor", clearance: "LEVEL-2", status: "SUSPENDED" }
+        ]
+      },
+      {
+        id: "file-3",
+        name: "financial_anomalies.csv",
+        size: "3.1 KB",
+        records: [
+          { tx_id: "TX-9901", user_id: "USR-882", amount_usd: 45000, vendor: "Quantum Compute Corp", timestamp: "2026-11-25 08:45:00", status: "FLAGGED" },
+          { tx_id: "TX-9902", user_id: "USR-419", amount_usd: 1200, vendor: "AWS Cloud Services", timestamp: "2026-11-25 11:00:00", status: "APPROVED" },
+          { tx_id: "TX-9903", user_id: "USR-901", amount_usd: 128500, vendor: "Offshore Shell Ltd", timestamp: "2026-11-26 02:30:00", status: "CRITICAL" }
+        ]
+      }
+    ];
+
+    const SAMPLE_EXCEL_WORKBOOK = {
+      id: "excel-sample-1",
+      name: "Enterprise_Q1_Q4_Performance_2026.xlsx",
+      size: "28.4 KB",
+      status: "PARSED",
+      sheets: {
+        Revenue_Operations: [
+          { Month: "2026-01", Region: "Bangkok", Revenue_THB: 1450000, Operating_Cost_THB: 820000, Active_Clients: 142, Satisfaction_Score: 4.6 },
+          { Month: "2026-02", Region: "Bangkok", Revenue_THB: 1580000, Operating_Cost_THB: 850000, Active_Clients: 156, Satisfaction_Score: 4.7 },
+          { Month: "2026-03", Region: "Chiang Mai", Revenue_THB: 980000, Operating_Cost_THB: 540000, Active_Clients: 98, Satisfaction_Score: 4.5 },
+          { Month: "2026-04", Region: "Bangkok", Revenue_THB: 1720000, Operating_Cost_THB: 890000, Active_Clients: 171, Satisfaction_Score: 4.8 },
+          { Month: "2026-05", Region: "Phuket", Revenue_THB: 1210000, Operating_Cost_THB: 630000, Active_Clients: 115, Satisfaction_Score: 4.4 },
+          { Month: "2026-05", Region: "Phuket", Revenue_THB: 1210000, Operating_Cost_THB: 630000, Active_Clients: 115, Satisfaction_Score: 4.4 },
+          { Month: "2026-06", Region: "Bangkok", Revenue_THB: 3890000, Operating_Cost_THB: 940000, Active_Clients: 245, Satisfaction_Score: 4.9 },
+          { Month: "2026-07", Region: "Eastern Seaboard", Revenue_THB: 1640000, Operating_Cost_THB: 870000, Active_Clients: 160, Satisfaction_Score: 4.6 }
+        ],
+        Regional_Targets: [
+          { Region: "Bangkok", Annual_Quota_THB: 9000000, Account_Lead: "Somchai K.", Risk_Tier: "LOW" },
+          { Region: "Chiang Mai", Annual_Quota_THB: 4500000, Account_Lead: "Nattapong T.", Risk_Tier: "MEDIUM" },
+          { Region: "Phuket", Annual_Quota_THB: 5200000, Account_Lead: "Siriporn W.", Risk_Tier: "LOW" },
+          { Region: "Eastern Seaboard", Annual_Quota_THB: 6000000, Account_Lead: "Ananda P.", Risk_Tier: "HIGH" }
+        ]
+      }
+    };
+
+    // ========================================================================
+    // MODULE 3: CENTRALIZED REACTIVE APPLICATION STATE (NO HARDCODED SECRETS)
+    // ========================================================================
+    const state = {
+      lang: "th",
+      activeTab: "overview",
+      sidebarCollapsed: false,
+      aiConnected: false,
+      apiEndpoint: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      apiKey: "", // Never hardcoded; user configures in Settings or routes via Backend Proxy
+      requireHumanApproval: true,
+      approvalResolver: null,
+      isProcessing: false,
+      workflowRunCount: 0,
+
+      // General Workspace Files & Pipeline
+      files: [],
+      selectedFileId: null,
+      discoveries: [],
+      relationships: [],
+      timelineEvents: [],
+      aiReportMarkdown: "",
+      activityLogs: [],
+
+      // Workflow Pipeline Stages
+      workflowSteps: [
+        { id: "import", status: "WAITING", detail: "Awaiting multi-file ingestion", timestamp: null },
+        { id: "extract", status: "WAITING", detail: "Schema & field extraction ready", timestamp: null },
+        { id: "process", status: "WAITING", detail: "Normalization & deduplication engine", timestamp: null },
+        { id: "analyze", status: "WAITING", detail: "Deep AI anomaly & pattern scan", timestamp: null },
+        { id: "relation", status: "WAITING", detail: "Cross-file entity linking", timestamp: null },
+        { id: "timeline", status: "WAITING", detail: "Chronological event reconstruction", timestamp: null },
+        { id: "report", status: "WAITING", detail: "Executive AI intelligence synthesis", timestamp: null },
+        { id: "export", status: "WAITING", detail: "Multi-format & PPTX generator", timestamp: null }
+      ],
+      selectedStepId: "import",
+
+      // Excel Intelligence State
+      excelWorkbooks: [],
+      selectedWorkbookId: null,
+      selectedSheetName: "",
+      selectedExcelColumns: [],
+      excelWorkflowStage: 0,
+      excelAnalysisResult: null,
+      chartConfig: {
+        type: "bar",
+        labelCol: "",
+        valueCol: "",
+        title: "Excel Data Intelligence Visualization"
+      },
+      chartInstance: null,
+
+      // PowerPoint Slide Designer State
+      slideTheme: "Premium Dark Cyber",
+      slides: [],
+      activeSlideIdx: 0,
+
+      // AI Analyst Chat State
+      chatMessages: [
+        {
+          role: "ai",
+          text: "สวัสดีครับ ผมคือ AI Automation & Excel Analyst พร้อมวิเคราะห์ไฟล์ Excel (.xlsx, .xls, .csv) ตรวจสอบค่าสถิติ ตรวจหาข้อมูลซ้ำ สร้างกราฟ Chart.js และผลิตสไลด์ PowerPoint (.pptx) โดยอ้างอิงจากข้อมูลจริง 100% ครับ",
+          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        }
+      ]
+    };
+
+    // ========================================================================
+    // MODULE 4: UTILITY HELPERS (LOGGING, TOASTS, STATISTICAL MATH, EXPORT)
+    // ========================================================================
+    function escapeHTML(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function logActivity(message, type = "info", notify = false) {
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      state.activityLogs.unshift({ id: Date.now() + Math.random(), time, message, type });
+      updateStatusChrome();
+
+      if (notify) {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const toast = document.createElement("div");
+        const colorCls =
+          type === "error"
+            ? "bg-rose-950/95 border-rose-500/60 text-rose-200"
+            : type === "warning"
+              ? "bg-amber-950/95 border-amber-500/60 text-amber-200"
+              : "bg-slate-900/95 border-cyan-500/60 text-cyan-100";
+        toast.className = `pointer-events-auto p-3.5 rounded-xl backdrop-blur-xl border shadow-2xl flex items-start gap-2.5 text-xs transition-all duration-300 ${colorCls}`;
+        toast.innerHTML = `<span class="text-cyan-400 font-bold">⚡</span><span class="flex-1 leading-relaxed">${escapeHTML(message)}</span>`;
+        container.prepend(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          setTimeout(() => toast.remove(), 300);
+        }, 4500);
+      }
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function computeColumnStats(rows, colName) {
+      let missingCount = 0;
+      const nonEmpty = [];
+      rows.forEach((r, idx) => {
+        const v = r[colName];
+        if (v === null || v === undefined || String(v).trim() === "") {
+          missingCount++;
+        } else {
+          nonEmpty.push({ val: v, rowNum: idx + 2 });
+        }
+      });
+
+      const numericItems = nonEmpty.filter(
+        item => typeof item.val === "number" || (!isNaN(Number(item.val)) && String(item.val).trim() !== "")
+      );
+      const isNumeric = nonEmpty.length > 0 && numericItems.length / nonEmpty.length >= 0.7;
+
+      if (isNumeric && numericItems.length > 0) {
+        const nums = numericItems.map(i => Number(i.val));
+        const sum = nums.reduce((a, b) => a + b, 0);
+        const mean = sum / nums.length;
+        const min = Math.min(...nums);
+        const max = Math.max(...nums);
+        const variance = nums.reduce((acc, n) => acc + Math.pow(n - mean, 2), 0) / nums.length;
+        const stdDev = Math.sqrt(variance);
+        const outliers =
+          stdDev > 0 ? numericItems.filter(item => Math.abs((Number(item.val) - mean) / stdDev) > 1.8) : [];
+        const mid = Math.floor(nums.length / 2);
+        const firstAvg = mid > 0 ? nums.slice(0, mid).reduce((a, b) => a + b, 0) / mid : mean;
+        const secondAvg =
+          nums.length - mid > 0 ? nums.slice(mid).reduce((a, b) => a + b, 0) / (nums.length - mid) : mean;
+        const trendPct = firstAvg !== 0 ? ((secondAvg - firstAvg) / Math.abs(firstAvg)) * 100 : 0;
+
+        return {
+          column: colName,
+          type: "NUMERIC",
+          count: nonEmpty.length,
+          missingCount,
+          sum: Number(sum.toFixed(2)),
+          mean: Number(mean.toFixed(2)),
+          min,
+          max,
+          stdDev: Number(stdDev.toFixed(2)),
+          outliers,
+          trendPct: Number(trendPct.toFixed(1))
+        };
+      }
+
+      const freq = {};
+      nonEmpty.forEach(item => {
+        const k = String(item.val);
+        freq[k] = (freq[k] || 0) + 1;
+      });
+      const topCategories = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      return {
+        column: colName,
+        type: "CATEGORICAL",
+        count: nonEmpty.length,
+        missingCount,
+        uniqueCount: Object.keys(freq).length,
+        topCategories
+      };
+    }
+
+    function pearsonCorrelation(rows, colA, colB) {
+      const pairs = [];
+      rows.forEach(r => {
+        const a = Number(r[colA]);
+        const b = Number(r[colB]);
+        if (!isNaN(a) && !isNaN(b) && r[colA] !== "" && r[colB] !== "") {
+          pairs.push([a, b]);
+        }
+      });
+      if (pairs.length < 3) return null;
+      const meanA = pairs.reduce((s, p) => s + p[0], 0) / pairs.length;
+      const meanB = pairs.reduce((s, p) => s + p[1], 0) / pairs.length;
+      let num = 0, denA = 0, denB = 0;
+      pairs.forEach(([a, b]) => {
+        num += (a - meanA) * (b - meanB);
+        denA += Math.pow(a - meanA, 2);
+        denB += Math.pow(b - meanB, 2);
+      });
+      const denom = Math.sqrt(denA * denB);
+      return denom === 0 ? 0 : Number((num / denom).toFixed(3));
+    }
+
+    // ========================================================================
+    // MODULE 5: EXTERNAL AI API LAYER (ISOLATED & SECURE PROXY READY)
+    // ========================================================================
+    async function callExternalAI(userPrompt, systemPrompt) {
+      if (!state.apiKey && !state.apiEndpoint.includes("proxy")) {
+        throw new Error("API Key not configured");
+      }
+      const url = state.apiKey
+        ? `${state.apiEndpoint}${state.apiEndpoint.includes("?") ? "&" : "?"}key=${encodeURIComponent(state.apiKey)}`
+        : state.apiEndpoint;
+
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] }
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) throw new Error("Empty AI response");
+      state.aiConnected = true;
+      updateStatusChrome();
+      return text;
+    }
+
+    async function testAiApiConnection() {
+      const endpointInput = document.getElementById("settings-endpoint");
+      const keyInput = document.getElementById("settings-apikey");
+      if (endpointInput) state.apiEndpoint = endpointInput.value.trim();
+      if (keyInput) state.apiKey = keyInput.value.trim();
+
+      try {
+        await callExternalAI("Reply with OK.", "You are a connectivity test.");
+        state.aiConnected = true;
+        logActivity("External AI API connected & verified (ONLINE)", "success", true);
+      } catch (err) {
+        state.aiConnected = false;
+        logActivity(`AI API offline (${err.message}) — Using Local Deterministic Intelligence Engine`, "warning", true);
+      }
+      renderApp();
+    }
+
+    // ========================================================================
+    // MODULE 6: EXCEL FILE INGESTION (.XLSX, .XLS, .CSV) VIA SHEETJS
+    // ========================================================================
+    async function handleExcelFileUpload(fileList) {
+      const filesArr = Array.from(fileList || []);
+      if (!filesArr.length) return;
+
+      state.isProcessing = true;
+      state.excelWorkflowStage = 1;
+      renderApp();
+
+      for (const file of filesArr) {
+        try {
+          const buffer = await file.arrayBuffer();
+          const workbook = XLSX.read(buffer, { type: "array", cellDates: true });
+          const sheetsMap = {};
+
+          workbook.SheetNames.forEach(sheetName => {
+            const rawRows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], { defval: "" });
+            // Format Date objects cleanly
+            const formattedRows = rawRows.map(row => {
+              const out = {};
+              Object.entries(row).forEach(([k, v]) => {
+                out[k] = v instanceof Date ? v.toISOString().split("T")[0] : v;
+              });
+              return out;
+            });
+            sheetsMap[sheetName] = formattedRows;
+          });
+
+          const wbObj = {
+            id: `wb-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`,
+            name: file.name,
+            size: `${(file.size / 1024).toFixed(1)} KB`,
+            status: "PARSED",
+            sheets: sheetsMap
+          };
+          state.excelWorkbooks.push(wbObj);
+
+          // Sync every sheet to global workspace files so cross-file & table views work seamlessly
+          Object.entries(sheetsMap).forEach(([sName, rows]) => {
+            state.files.push({
+              id: `${wbObj.id}-${sName}`,
+              name: `${file.name} [${sName}]`,
+              size: wbObj.size,
+              records: rows
+            });
+          });
+
+          state.selectedWorkbookId = wbObj.id;
+          const firstSheet = workbook.SheetNames[0] || "";
+          state.selectedSheetName = firstSheet;
+          state.selectedExcelColumns = sheetsMap[firstSheet]?.[0] ? Object.keys(sheetsMap[firstSheet][0]) : [];
+          state.excelWorkflowStage = 2;
+          logActivity(`Ingested Excel Workbook "${file.name}" (${workbook.SheetNames.length} sheet(s))`, "success", true);
+        } catch (err) {
+          logActivity(`Failed to read "${file.name}": ${err.message}`, "error", true);
+        }
+      }
+
+      state.isProcessing = false;
+      renderApp();
+    }
+
+    function loadSampleExcelWorkbook() {
+      if (!state.excelWorkbooks.some(w => w.id === SAMPLE_EXCEL_WORKBOOK.id)) {
+        state.excelWorkbooks.push(JSON.parse(JSON.stringify(SAMPLE_EXCEL_WORKBOOK)));
+        Object.entries(SAMPLE_EXCEL_WORKBOOK.sheets).forEach(([sName, rows]) => {
+          state.files.push({
+            id: `${SAMPLE_EXCEL_WORKBOOK.id}-${sName}`,
+            name: `${SAMPLE_EXCEL_WORKBOOK.name} [${sName}]`,
+            size: SAMPLE_EXCEL_WORKBOOK.size,
+            records: rows
+          });
+        });
+      }
+      state.selectedWorkbookId = SAMPLE_EXCEL_WORKBOOK.id;
+      const firstSheet = Object.keys(SAMPLE_EXCEL_WORKBOOK.sheets)[0];
+      state.selectedSheetName = firstSheet;
+      state.selectedExcelColumns = Object.keys(SAMPLE_EXCEL_WORKBOOK.sheets[firstSheet][0]);
+      state.excelWorkflowStage = 2;
+      logActivity(`Loaded Sample Workbook: ${SAMPLE_EXCEL_WORKBOOK.name} (2 Sheets)`, "success", true);
+      renderApp();
+    }
+
+    function removeExcelWorkbook(wbId) {
+      state.excelWorkbooks = state.excelWorkbooks.filter(w => w.id !== wbId);
+      state.files = state.files.filter(f => !f.id.startsWith(wbId));
+      if (state.selectedWorkbookId === wbId) {
+        state.selectedWorkbookId = state.excelWorkbooks[0]?.id || null;
+        state.excelAnalysisResult = null;
+      }
+      logActivity("Removed Excel workbook from workspace", "info", false);
+      renderApp();
+    }
+
+    // ========================================================================
+    // MODULE 7: 10-STEP AI EXCEL INTELLIGENCE ENGINE (FACTS VS OBSERVATIONS)
+    // ========================================================================
+    async function runAiExcelAnalysis() {
+      if (state.excelWorkbooks.length === 0) {
+        loadSampleExcelWorkbook();
+      }
+      const targetWb = state.excelWorkbooks.find(w => w.id === state.selectedWorkbookId) || state.excelWorkbooks[0];
+      if (!targetWb) return;
+
+      state.isProcessing = true;
+      state.excelWorkflowStage = 3;
+      renderApp();
+      logActivity(`Running 10-Step AI Excel Analysis on "${targetWb.name}"...`, "info", true);
+
+      try {
+        const sheetNames = Object.keys(targetWb.sheets);
+        const targetSheet = targetWb.sheets[state.selectedSheetName] ? state.selectedSheetName : sheetNames[0];
+        const rows = targetWb.sheets[targetSheet] || [];
+        const allCols = rows[0] ? Object.keys(rows[0]) : [];
+        const colsToAnalyze =
+          state.selectedExcelColumns.length > 0
+            ? state.selectedExcelColumns.filter(c => allCols.includes(c))
+            : allCols;
+
+        // 1-4. Column Stats, Sums, Means, Min, Max, Missing Values
+        const columnStats = colsToAnalyze.map(col => computeColumnStats(rows, col));
+        const numericCols = columnStats.filter(c => c.type === "NUMERIC");
+        const categoricalCols = columnStats.filter(c => c.type === "CATEGORICAL");
+
+        // 5. Duplicate Rows Detection
+        const seenMap = new Map();
+        const duplicateRows = [];
+        rows.forEach((r, idx) => {
+          const sig = JSON.stringify(r);
+          if (seenMap.has(sig)) {
+            duplicateRows.push({
+              rowNumber: idx + 2,
+              duplicateOfRow: seenMap.get(sig),
+              sample: Object.entries(r).slice(0, 3).map(([k, v]) => `${k}=${v}`).join(", ")
+            });
+          } else {
+            seenMap.set(sig, idx + 2);
+          }
+        });
+
+        // 4 & 6. Statistical Outliers & Data Quality Score
+        const totalCells = rows.length * Math.max(1, colsToAnalyze.length);
+        const totalMissing = columnStats.reduce((s, c) => s + c.missingCount, 0);
+        const allOutliers = numericCols.flatMap(nc =>
+          nc.outliers.map(o => ({
+            column: nc.column,
+            value: o.val,
+            rowNumber: o.rowNum,
+            mean: nc.mean,
+            stdDev: nc.stdDev
+          }))
+        );
+        const penalty = ((totalMissing + duplicateRows.length * 2 + allOutliers.length) / Math.max(1, totalCells)) * 100;
+        const dataQualityScore = Math.max(0, Math.min(100, Number((100 - penalty).toFixed(1))));
+
+        // 6. Column Correlations
+        const correlations = [];
+        for (let i = 0; i < numericCols.length; i++) {
+          for (let j = i + 1; j < numericCols.length; j++) {
+            const rVal = pearsonCorrelation(rows, numericCols[i].column, numericCols[j].column);
+            if (rVal !== null && Math.abs(rVal) >= 0.45) {
+              correlations.push({ colA: numericCols[i].column, colB: numericCols[j].column, r: rVal });
+            }
+          }
+        }
+
+        // 7-8. Cross-Sheet & Cross-File Shared Key Comparisons
+        const crossComparisons = [];
+        sheetNames.filter(s => s !== targetSheet).forEach(oSheet => {
+          const oRows = targetWb.sheets[oSheet] || [];
+          const oCols = oRows[0] ? Object.keys(oRows[0]) : [];
+          const sharedKeys = allCols.filter(c => oCols.includes(c));
+          if (sharedKeys.length > 0) {
+            crossComparisons.push({
+              scope: "Cross-Sheet",
+              target: `${targetWb.name} [${targetSheet} ↔ ${oSheet}]`,
+              sharedColumns: sharedKeys,
+              detail: `${rows.length} rows vs ${oRows.length} rows`
+            });
+          }
+        });
+
+        state.excelWorkbooks.filter(w => w.id !== targetWb.id).forEach(otherWb => {
+          Object.entries(otherWb.sheets).forEach(([oSheet, oRows]) => {
+            const oCols = oRows[0] ? Object.keys(oRows[0]) : [];
+            const sharedKeys = allCols.filter(c => oCols.includes(c));
+            if (sharedKeys.length > 0) {
+              crossComparisons.push({
+                scope: "Cross-Workbook",
+                target: `${targetWb.name} [${targetSheet}] ↔ ${otherWb.name} [${oSheet}]`,
+                sharedColumns: sharedKeys,
+                detail: `${rows.length} rows vs ${oRows.length} rows`
+              });
+            }
+          });
+        });
+
+        // Auto-select Chart Axes
+        const recLabel = categoricalCols[0]?.column || allCols[0] || "";
+        const recVal = numericCols[0]?.column || allCols[1] || "";
+        state.chartConfig = {
+          type: recLabel.toLowerCase().includes("month") || recLabel.toLowerCase().includes("date") ? "line" : "bar",
+          labelCol: recLabel,
+          valueCol: recVal,
+          title: `${recVal} by ${recLabel} (${targetSheet})`
+        };
+        state.excelWorkflowStage = 5;
+
+        // 9-10. Verified Facts vs AI Observations
+        const verifiedFacts = [
+          `ไฟล์ "${targetWb.name}" Sheet "${targetSheet}" มีข้อมูลทั้งหมด ${rows.length} แถว และ ${colsToAnalyze.length} คอลัมน์`,
+          `คะแนนคุณภาพข้อมูล (Data Quality): ${dataQualityScore}% (ค่าว่าง ${totalMissing} ช่อง, ข้อมูลซ้ำ ${duplicateRows.length} แถว)`,
+          ...numericCols.slice(0, 3).map(
+            nc =>
+              `คอลัมน์ "${nc.column}": ผลรวม = ${nc.sum.toLocaleString()}, ค่าเฉลี่ย = ${nc.mean.toLocaleString()}, ต่ำสุด = ${nc.min.toLocaleString()}, สูงสุด = ${nc.max.toLocaleString()}`
+          )
+        ];
+
+        let aiObservations = "";
+        try {
+          const sysPrompt = `You are an Enterprise Excel Data Analyst. Language: ${state.lang === "th" ? "Thai" : "English"}. STRICT RULE: Do NOT invent any numbers. Only interpret the exact statistics provided.`;
+          aiObservations = await callExternalAI(JSON.stringify({ verifiedFacts, allOutliers, correlations, crossComparisons }), sysPrompt);
+        } catch {
+          aiObservations =
+            state.lang === "th"
+              ? `• [ข้อสังเกตเชิงวิเคราะห์] ${
+                  allOutliers.length > 0
+                    ? `ตรวจพบค่าผิดปกติทางสถิติ ${allOutliers.length} รายการ (เช่น แถวที่ ${allOutliers[0].rowNumber} คอลัมน์ ${allOutliers[0].column} = ${allOutliers[0].value.toLocaleString()}) ควรตรวจสอบว่าเป็นรายการพิเศษหรือการบันทึกผิดพลาด`
+                    : "ไม่พบค่ากระโดดผิดปกติอย่างรุนแรงในคอลัมน์ตัวเลขที่วิเคราะห์"
+                }\n• [ความสัมพันธ์ข้อมูล] ${
+                  correlations.length > 0
+                    ? `คอลัมน์ ${correlations[0].colA} และ ${correlations[0].colB} มีความสัมพันธ์กันในระดับ r = ${correlations[0].r}`
+                    : "ยังไม่พบความสัมพันธ์เชิงเส้นระดับสูงระหว่างคอลัมน์ตัวเลข"
+                }`
+              : `• [Analytical Observation] ${
+                  allOutliers.length > 0
+                    ? `Detected ${allOutliers.length} statistical outlier(s) (e.g., Row #${allOutliers[0].rowNumber} in ${allOutliers[0].column} = ${allOutliers[0].value.toLocaleString()}). Recommend source verification.`
+                    : "No extreme statistical outliers detected across numeric fields."
+                }\n• [Correlation Insight] ${
+                  correlations.length > 0
+                    ? `Columns ${correlations[0].colA} and ${correlations[0].colB} exhibit correlation r = ${correlations[0].r}.`
+                    : "No strong linear correlations detected."
+                }`;
+        }
+
+        const totalRecordsAllSheets = Object.values(targetWb.sheets).reduce((s, r) => s + r.length, 0);
+        state.excelAnalysisResult = {
+          workbookId: targetWb.id,
+          workbookName: targetWb.name,
+          analyzedSheet: targetSheet,
+          totalSheets: sheetNames.length,
+          totalRecordsSheet: rows.length,
+          totalRecordsAllSheets,
+          totalColumns: colsToAnalyze.length,
+          duplicateCount: duplicateRows.length,
+          missingCount: totalMissing,
+          dataQualityScore,
+          columnStats,
+          numericCols,
+          categoricalCols,
+          duplicateRows,
+          allOutliers,
+          correlations,
+          crossComparisons,
+          verifiedFacts,
+          aiObservations,
+          analyzedAt: new Date().toLocaleString()
+        };
+
+        // Push into Smart Intelligence Cards
+        if (duplicateRows.length > 0) {
+          state.discoveries.unshift({
+            id: `xl-dup-${Date.now()}`,
+            type: "DUPLICATE RECORD FOUND",
+            severity: "warning",
+            title: `Duplicate Rows in ${targetWb.name} [${targetSheet}]`,
+            summary: `Found ${duplicateRows.length} exact duplicate row(s) at Row #${duplicateRows[0].rowNumber}.`,
+            sourceFile: `${targetWb.name} -> ${targetSheet}`,
+            rawRecord: duplicateRows
+          });
+        }
+        allOutliers.forEach((o, idx) => {
+          state.discoveries.unshift({
+            id: `xl-out-${idx}-${Date.now()}`,
+            type: "DATA QUALITY ALERT",
+            severity: "critical",
+            title: `Outlier in "${o.column}" (Row #${o.rowNumber})`,
+            summary: `Value ${o.value.toLocaleString()} deviates from Mean ${o.mean.toLocaleString()} in ${targetSheet}.`,
+            sourceFile: `${targetWb.name} -> ${targetSheet} (Row ${o.rowNumber})`,
+            rawRecord: o
+          });
+        });
+
+        state.excelWorkflowStage = 6;
+        logActivity(`AI Excel Analysis completed: ${targetWb.name} [${targetSheet}] (Quality ${dataQualityScore}%)`, "success", true);
+      } finally {
+        state.isProcessing = false;
+        renderApp();
+      }
+    }
+
+    // ========================================================================
+    // MODULE 8: POWERPOINT SLIDE BUILDER & REAL .PPTX EXPORT (PPTXGENJS)
+    // ========================================================================
+    function generatePowerPointSlides() {
+      if (!state.excelAnalysisResult) {
+        logActivity("Please run START AI EXCEL ANALYSIS before generating slides", "warning", true);
+        return;
+      }
+      const r = state.excelAnalysisResult;
+      const isTh = state.lang === "th";
+
+      state.slides = [
+        {
+          id: "sl-1",
+          type: "Cover Slide",
+          title: isTh ? `รายงานวิเคราะห์ข้อมูลอัจฉริยะ: ${r.workbookName}` : `AI EXCEL INTELLIGENCE REPORT: ${r.workbookName}`,
+          subtitle: isTh ? `Sheet: ${r.analyzedSheet} | วันที่จัดทำ: ${r.analyzedAt}` : `Sheet: ${r.analyzedSheet} | Date: ${r.analyzedAt}`,
+          bullets: [
+            isTh ? `ไฟล์แหล่งข้อมูล: ${r.workbookName}` : `Source Workbook: ${r.workbookName}`,
+            isTh ? `Sheet ที่วิเคราะห์: ${r.analyzedSheet} (ทั้งหมด ${r.totalSheets} Sheets)` : `Analyzed Sheet: ${r.analyzedSheet} (${r.totalSheets} Total Sheets)`,
+            isTh ? `ความถูกต้องข้อมูล: อ้างอิงจากไฟล์ต้นฉบับ 100%` : `Data Integrity: 100% Grounded in Source Rows`
+          ],
+          includeChart: false,
+          includeTable: false
+        },
+        {
+          id: "sl-2",
+          type: "Executive Summary",
+          title: isTh ? "บทสรุปผู้บริหาร (Executive Summary)" : "Executive Summary",
+          subtitle: isTh ? `สรุปผลการตรวจสอบ ${r.workbookName} [${r.analyzedSheet}]` : `Key Takeaways from ${r.workbookName} [${r.analyzedSheet}]`,
+          bullets: [...r.verifiedFacts],
+          includeChart: false,
+          includeTable: false
+        },
+        {
+          id: "sl-3",
+          type: "Data Overview",
+          title: isTh ? "ภาพรวมโครงสร้างข้อมูล (Data Overview)" : "Data Structure Overview",
+          subtitle: isTh ? `จำนวน Records, Sheets และ Columns` : `Records, Sheets & Schema Summary`,
+          bullets: [
+            isTh ? `จำนวน Sheet ทั้งหมด: ${r.totalSheets} Sheets` : `Total Sheets: ${r.totalSheets}`,
+            isTh ? `จำนวนรายการใน "${r.analyzedSheet}": ${r.totalRecordsSheet} แถว` : `Records in "${r.analyzedSheet}": ${r.totalRecordsSheet} rows`,
+            isTh ? `จำนวนคอลัมน์: ${r.totalColumns} คอลัมน์ | ค่าว่าง: ${r.missingCount} ช่อง | ข้อมูลซ้ำ: ${r.duplicateCount} แถว` : `Columns: ${r.totalColumns} | Missing: ${r.missingCount} | Duplicates: ${r.duplicateCount}`
+          ],
+          includeChart: false,
+          includeTable: true
+        },
+        {
+          id: "sl-4",
+          type: "Statistical Analysis",
+          title: isTh ? "ตารางวิเคราะห์เชิงสถิติ (Statistical Analysis)" : "Statistical Analysis Summary",
+          subtitle: isTh ? "ผลรวม ค่าเฉลี่ย ค่าสูงสุด และค่าต่ำสุดจริง" : "Exact Sum, Mean, Min & Max Metrics",
+          bullets:
+            r.numericCols.length > 0
+              ? r.numericCols.slice(0, 4).map(
+                  nc => `${nc.column}: Sum=${nc.sum.toLocaleString()} | Mean=${nc.mean.toLocaleString()} | Min=${nc.min.toLocaleString()} | Max=${nc.max.toLocaleString()}`
+                )
+              : ["No numeric columns in selected sheet."],
+          includeChart: false,
+          includeTable: true
+        },
+        {
+          id: "sl-5",
+          type: "Data Visualization",
+          title: isTh ? `กราฟวิเคราะห์ข้อมูล (${state.chartConfig.title})` : `Data Visualization (${state.chartConfig.title})`,
+          subtitle: `${state.chartConfig.labelCol} vs ${state.chartConfig.valueCol}`,
+          bullets: [
+            isTh ? `ประเภทกราฟ: ${state.chartConfig.type.toUpperCase()}` : `Chart Type: ${state.chartConfig.type.toUpperCase()}`,
+            isTh ? `สร้างจากข้อมูลจริงจำนวน ${r.totalRecordsSheet} แถวใน Sheet "${r.analyzedSheet}"` : `Plotted directly from ${r.totalRecordsSheet} rows in "${r.analyzedSheet}"`
+          ],
+          includeChart: true,
+          includeTable: false
+        },
+        {
+          id: "sl-6",
+          type: "Key Findings",
+          title: isTh ? "ข้อค้นพบสำคัญและข้อสังเกตจาก AI (Key Findings)" : "Key Findings & AI Observations",
+          subtitle: isTh ? "แยกข้อเท็จจริงออกจากข้อสังเกตเชิงวิเคราะห์ชัดเจน" : "Verified Anomalies, Trends & Correlations",
+          bullets: state.aiObservationsTextToBullets(r.aiObservations),
+          includeChart: false,
+          includeTable: false
+        },
+        {
+          id: "sl-7",
+          type: "Conclusion",
+          title: isTh ? "บทสรุปและข้อเสนอแนะ (Conclusion)" : "Conclusion & Recommendations",
+          subtitle: isTh ? "แนวทางการจัดการข้อมูลและติดตามผล" : "Actionable Data Governance Next Steps",
+          bullets: [
+            isTh ? `[ข้อเท็จจริง] คะแนนคุณภาพข้อมูลรวมอยู่ที่ ${r.dataQualityScore}%` : `[Fact] Overall Data Quality Score is ${r.dataQualityScore}%`,
+            isTh ? `[ข้อเสนอแนะ] ตรวจสอบรายการผิดปกติ ${r.allOutliers.length} รายการ และจัดการข้อมูลซ้ำ ${r.duplicateCount} แถว` : `[Action] Review ${r.allOutliers.length} outlier(s) and deduplicate ${r.duplicateCount} duplicate row(s).`
+          ],
+          includeChart: false,
+          includeTable: false
+        }
+      ];
+
+      state.activeSlideIdx = 0;
+      state.excelWorkflowStage = 7;
+      logActivity(`Generated ${state.slides.length} PowerPoint presentation slides`, "success", true);
+      renderApp();
+    }
+
+    state.aiObservationsTextToBullets = function (txt) {
+      return String(txt || "")
+        .split("\n")
+        .map(l => l.replace(/^[•\-*]\s*/, "").trim())
+        .filter(Boolean)
+        .slice(0, 5);
+    };
+
+    async function exportRealPptx() {
+      if (state.slides.length === 0) {
+        logActivity("Generate slides first before exporting .pptx", "warning", true);
+        return;
+      }
+      if (typeof PptxGenJS === "undefined") {
+        logActivity("PptxGenJS library still loading. Please check internet connection.", "error", true);
+        return;
+      }
+
+      const pptx = new PptxGenJS();
+      pptx.layout = "LAYOUT_16x9";
+      const reportTitle = state.excelAnalysisResult ? state.excelAnalysisResult.workbookName : "AI_Intelligence_Report";
+      pptx.title = reportTitle;
+
+      const themes = {
+        "Premium Dark Cyber": { bg: "050B1A", card: "0F172A", accent: "22D3EE", secondary: "A78BFA", text: "F8FAFC", muted: "94A3B8" },
+        "Navy Blue Enterprise": { bg: "0B192C", card: "1E3E62", accent: "38BDF8", secondary: "93C5FD", text: "FFFFFF", muted: "CBD5E1" },
+        "Modern Light Infographic": { bg: "F8FAFC", card: "FFFFFF", accent: "0284C7", secondary: "7C3AED", text: "0F172A", muted: "475569" }
+      };
+      const pal = themes[state.slideTheme] || themes["Premium Dark Cyber"];
+
+      const targetWb = state.excelWorkbooks.find(w => w.id === state.selectedWorkbookId) || state.excelWorkbooks[0];
+      const sheetRows = targetWb ? targetWb.sheets[state.selectedSheetName] || [] : [];
+      const sheetCols = sheetRows[0] ? Object.keys(sheetRows[0]) : [];
+
+      state.slides.forEach((s, idx) => {
+        const slide = pptx.addSlide();
+        slide.background = { color: pal.bg };
+        slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 13.33, h: 0.08, fill: { color: pal.accent } });
+
+        slide.addText(`${reportTitle}  |  ${new Date().toLocaleDateString()}`, {
+          x: 0.6, y: 0.22, w: 9.5, h: 0.3, fontSize: 10, color: pal.muted, fontFace: "Arial"
+        });
+        slide.addText(`SLIDE ${idx + 1} / ${state.slides.length}`, {
+          x: 10.5, y: 0.22, w: 2.2, h: 0.3, fontSize: 10, bold: true, color: pal.accent, align: "right", fontFace: "Arial"
+        });
+
+        slide.addText(s.title, {
+          x: 0.6, y: 0.65, w: 12.1, h: 0.6, fontSize: 22, bold: true, color: pal.text, fontFace: "Arial"
+        });
+        slide.addText(s.subtitle || "", {
+          x: 0.6, y: 1.28, w: 12.1, h: 0.38, fontSize: 12, color: pal.secondary, fontFace: "Arial"
+        });
+
+        const hasVisual = (s.includeChart || s.includeTable) && sheetRows.length > 0;
+        const leftW = hasVisual ? 5.8 : 12.0;
+
+        slide.addShape(pptx.ShapeType.roundRect, {
+          x: 0.6, y: 1.8, w: leftW, h: 4.9, fill: { color: pal.card }, line: { color: pal.accent, width: 1 }
+        });
+
+        const bulletItems = (s.bullets || []).map(b => ({
+          text: String(b),
+          options: { bullet: { type: "bullet" }, color: pal.text, fontSize: 13, breakLine: true, paraSpaceAfter: 9 }
+        }));
+        slide.addText(bulletItems, {
+          x: 0.85, y: 2.0, w: leftW - 0.5, h: 4.5, valign: "top", fontFace: "Arial"
+        });
+
+        if (s.includeChart && sheetRows.length > 0 && state.chartConfig.labelCol && state.chartConfig.valueCol) {
+          const slice = sheetRows.slice(0, 10);
+          const labels = slice.map(r => String(r[state.chartConfig.labelCol] ?? ""));
+          const values = slice.map(r => Number(r[state.chartConfig.valueCol]) || 0);
+          const chartTypeMap = {
+            bar: pptx.ChartType.bar,
+            line: pptx.ChartType.line,
+            pie: pptx.ChartType.pie,
+            doughnut: pptx.ChartType.doughnut,
+            area: pptx.ChartType.area,
+            scatter: pptx.ChartType.scatter
+          };
+          const pptChart = chartTypeMap[state.chartConfig.type] || pptx.ChartType.bar;
+          slide.addChart(pptChart, [{ name: state.chartConfig.valueCol, labels, values }], {
+            x: 6.65, y: 1.8, w: 6.05, h: 4.9,
+            showTitle: true,
+            title: state.chartConfig.title,
+            titleColor: pal.text,
+            titleFontSize: 11,
+            chartColors: ["22D3EE", "818CF8", "A78BFA", "34D399", "F472B6", "FBBF24"],
+            valAxisLabelColor: pal.muted,
+            catAxisLabelColor: pal.muted
+          });
+        } else if (s.includeTable && sheetRows.length > 0) {
+          const cols = sheetCols.slice(0, 5);
+          const tableData = [
+            cols.map(c => ({ text: c, options: { bold: true, fill: "0891B2", color: "FFFFFF", fontSize: 10 } })),
+            ...sheetRows.slice(0, 7).map(r =>
+              cols.map(c => ({ text: String(r[c] ?? ""), options: { fill: pal.card, color: pal.text, fontSize: 9 } }))
+            )
+          ];
+          slide.addTable(tableData, { x: 6.65, y: 1.8, w: 6.05, h: 4.9, border: { pt: 0.5, color: pal.accent } });
+        }
+
+        slide.addText("AI AUTOMATION ASSISTANT — Verified Data Grounded Presentation", {
+          x: 0.6, y: 6.95, w: 12.1, h: 0.3, fontSize: 9, color: pal.muted, align: "center", fontFace: "Arial"
+        });
+      });
+
+      const outName = `AI_Excel_Presentation_${Date.now()}.pptx`;
+      await pptx.writeFile({ fileName: outName });
+      state.excelWorkflowStage = 8;
+      logActivity(`Exported PowerPoint Presentation: ${outName}`, "success", true);
+      renderApp();
+    }
+
+    // ========================================================================
+    // MODULE 9: MULTI-FORMAT EXPORT ENGINE (.XLSX, .CSV, .JSON, .TXT, .PPTX)
+    // ========================================================================
+    function exportDataFormat(format) {
+      const targetWb = state.excelWorkbooks.find(w => w.id === state.selectedWorkbookId) || state.excelWorkbooks[0];
+      const activeSheetRows = targetWb ? targetWb.sheets[state.selectedSheetName] || [] : [];
+      const allRecords = state.files.flatMap(f => f.records.map(r => ({ source_file: f.name, ...r })));
+      const rowsToExport = activeSheetRows.length > 0 ? activeSheetRows : allRecords;
+
+      if (format === "xlsx") {
+        if (typeof XLSX === "undefined") {
+          logActivity("SheetJS library not loaded", "error", true);
+          return;
+        }
+        const wb = XLSX.utils.book_new();
+        if (targetWb) {
+          Object.entries(targetWb.sheets).forEach(([sName, rows]) => {
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), sName.slice(0, 31));
+          });
+        } else if (rowsToExport.length > 0) {
+          XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rowsToExport), "Analyzed_Data");
+        }
+        if (state.excelAnalysisResult) {
+          XLSX.utils.book_append_sheet(
+            wb,
+            XLSX.utils.json_to_sheet(state.excelAnalysisResult.columnStats),
+            "AI_Statistical_Summary"
+          );
+        }
+        const fileName = `AI_Excel_Export_${Date.now()}.xlsx`;
+        XLSX.writeFile(wb, fileName);
+        logActivity(`Exported Excel Workbook: ${fileName}`, "success", true);
+      } else if (format === "csv") {
+        if (rowsToExport.length === 0) {
+          logActivity("No tabular records to export as CSV", "warning", true);
+          return;
+        }
+        const headers = [...new Set(rowsToExport.flatMap(Object.keys))];
+        const csvLines = [
+          headers.join(","),
+          ...rowsToExport.map(row => headers.map(h => JSON.stringify(row[h] ?? "")).join(","))
+        ];
+        downloadBlob("\uFEFF" + csvLines.join("\n"), `AI_Data_Export_${Date.now()}.csv`, "text/csv;charset=utf-8");
+        logActivity(`Exported CSV (${rowsToExport.length} rows)`, "success", true);
+      } else if (format === "json") {
+        const pkg = {
+          exportedAt: new Date().toISOString(),
+          excelAnalysis: state.excelAnalysisResult,
+          discoveries: state.discoveries,
+          relationships: state.relationships,
+          timelineEvents: state.timelineEvents,
+          report: state.aiReportMarkdown
+        };
+        downloadBlob(JSON.stringify(pkg, null, 2), `AI_Intelligence_Package_${Date.now()}.json`, "application/json");
+        logActivity("Exported JSON Intelligence Package", "success", true);
+      } else if (format === "txt") {
+        const textContent =
+          state.aiReportMarkdown ||
+          (state.excelAnalysisResult
+            ? `EXCEL INTELLIGENCE REPORT\nWorkbook: ${state.excelAnalysisResult.workbookName}\nSheet: ${state.excelAnalysisResult.analyzedSheet}\n\nVERIFIED FACTS:\n${state.excelAnalysisResult.verifiedFacts.join("\n")}\n\nAI OBSERVATIONS:\n${state.excelAnalysisResult.aiObservations}`
+            : "No analytical report generated yet.");
+        downloadBlob(textContent, `AI_Report_${Date.now()}.txt`, "text/plain;charset=utf-8");
+        logActivity("Exported TXT Intelligence Report", "success", true);
+      } else if (format === "pptx") {
+        exportRealPptx();
+      }
+    }
+
+    // ========================================================================
+    // MODULE 10: FULL ENTERPRISE AUTOMATION WORKFLOW (PRESERVED FROM TSX)
+    // ========================================================================
+    function updateWorkflowStep(stepId, status, detail) {
+      const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      state.workflowSteps = state.workflowSteps.map(s =>
+        s.id === stepId ? { ...s, status, detail: detail || s.detail, timestamp: time } : s
+      );
+      renderApp();
+    }
+
+    function waitForHumanApproval(stepId, msg) {
+      return new Promise(resolve => {
+        updateWorkflowStep(stepId, "REQUIRES_APPROVAL", msg);
+        state.selectedStepId = stepId;
+        logActivity(`Human Approval required at stage: ${stepId.toUpperCase()}`, "warning", true);
+        state.approvalResolver = approved => {
+          state.approvalResolver = null;
+          resolve(approved);
+        };
+        renderApp();
+      });
+    }
+
+    function resolveHumanApproval(approved) {
+      if (state.approvalResolver) state.approvalResolver(approved);
+    }
+
+    async function runFullAutomationPipeline(directive = "") {
+      if (state.files.length === 0) {
+        state.files = JSON.parse(JSON.stringify(SAMPLE_ENTERPRISE_FILES));
+        state.selectedFileId = state.files[0].id;
+        logActivity("Loaded Enterprise Sample Dataset (3 linked files)", "info", false);
+      }
+
+      state.isProcessing = true;
+      state.workflowRunCount++;
+      renderApp();
+
+      try {
+        updateWorkflowStep("import", "COMPLETED", `${state.files.length} source files verified`);
+        updateWorkflowStep("extract", "PROCESSING", "Extracting records across files...");
+        await new Promise(r => setTimeout(r, 350));
+
+        const allRecords = [];
+        state.files.forEach(f => {
+          f.records.forEach((rec, idx) => allRecords.push({ ...rec, __sourceFile: f.name, __rowIndex: idx + 1 }));
+        });
+        updateWorkflowStep("extract", "COMPLETED", `Extracted ${allRecords.length} structured records`);
+
+        // Duplicate scan
+        updateWorkflowStep("process", "PROCESSING", "Detecting duplicate records...");
+        await new Promise(r => setTimeout(r, 350));
+        const seen = new Map();
+        const foundDiscoveries = [];
+        let dupCount = 0;
+
+        allRecords.forEach(rec => {
+          const clone = { ...rec };
+          delete clone.__sourceFile;
+          delete clone.__rowIndex;
+          const keys = Object.keys(clone).filter(k => !k.toLowerCase().includes("event_id") && !k.toLowerCase().includes("tx_id"));
+          const sig = JSON.stringify(keys.map(k => clone[k]));
+          if (seen.has(sig)) {
+            dupCount++;
+            foundDiscoveries.push({
+              id: `dup-${Date.now()}-${dupCount}`,
+              type: "DUPLICATE RECORD FOUND",
+              severity: "warning",
+              title: `Duplicate Entry in ${rec.__sourceFile}`,
+              summary: `Row #${rec.__rowIndex} matches Row #${seen.get(sig).__rowIndex}`,
+              sourceFile: rec.__sourceFile,
+              rawRecord: rec
+            });
+          } else {
+            seen.set(sig, rec);
+          }
+        });
+        updateWorkflowStep("process", "COMPLETED", `Isolated ${dupCount} duplicate record(s)`);
+
+        // Anomaly scan
+        updateWorkflowStep("analyze", "PROCESSING", "Scanning risk scores & anomalies...");
+        await new Promise(r => setTimeout(r, 350));
+        allRecords.forEach((rec, i) => {
+          const risk = Number(rec.risk_score || 0);
+          const amt = Number(rec.amount_usd || 0);
+          const st = String(rec.status || "").toUpperCase();
+          if (risk >= 80 || amt >= 40000 || st === "CRITICAL" || st === "FLAGGED" || st === "SUSPENDED") {
+            foundDiscoveries.push({
+              id: `anom-${i}-${Date.now()}`,
+              type: "DATA QUALITY ALERT",
+              severity: "critical",
+              title: `High-Risk Record (${rec.user_id || rec.event_id || `Row ${rec.__rowIndex}`})`,
+              summary: `Flagged in ${rec.__sourceFile}: ${rec.action || rec.vendor || rec.status}`,
+              sourceFile: rec.__sourceFile,
+              rawRecord: rec
+            });
+          }
+        });
+        updateWorkflowStep("analyze", "COMPLETED", `Identified ${foundDiscoveries.length} alerts & anomalies`);
+
+        // Cross-file relationship detection
+        updateWorkflowStep("relation", "PROCESSING", "Mapping cross-file entities...");
+        await new Promise(r => setTimeout(r, 350));
+        const entityMap = new Map();
+        allRecords.forEach(rec => {
+          Object.entries(rec).forEach(([k, v]) => {
+            if (k.startsWith("__") || v === "" || v === null) return;
+            if (k.toLowerCase().includes("id") || k.toLowerCase().includes("user") || k.toLowerCase().includes("region")) {
+              const token = `${k}:${v}`;
+              if (!entityMap.has(token)) entityMap.set(token, []);
+              entityMap.get(token).push(rec);
+            }
+          });
+        });
+
+        const foundRelations = [];
+        entityMap.forEach((recs, token) => {
+          const distinctFiles = [...new Set(recs.map(r => r.__sourceFile))];
+          if (distinctFiles.length > 1) {
+            foundRelations.push({ id: `rel-${token}`, entity: token, files: distinctFiles, count: recs.length });
+            foundDiscoveries.push({
+              id: `disc-rel-${token}`,
+              type: "DATA MATCH DETECTED",
+              severity: "cyan",
+              title: `Cross-File Link: ${token}`,
+              summary: `Linked across ${distinctFiles.join(" ↔ ")} (${recs.length} records)`,
+              sourceFile: distinctFiles.join(", "),
+              rawRecord: recs
+            });
+          }
+        });
+        state.relationships = foundRelations;
+        updateWorkflowStep("relation", "COMPLETED", `Mapped ${foundRelations.length} cross-file clusters`);
+
+        // Timeline generation
+        updateWorkflowStep("timeline", "PROCESSING", "Building chronological timeline...");
+        const tl = [];
+        allRecords.forEach((rec, i) => {
+          const tsKey = Object.keys(rec).find(k => k.toLowerCase().includes("time") || k.toLowerCase().includes("date") || k.toLowerCase().includes("month"));
+          if (tsKey && rec[tsKey]) {
+            tl.push({
+              id: `tl-${i}`,
+              timestamp: String(rec[tsKey]),
+              title: rec.action || rec.vendor || rec.Region || `Record #${rec.__rowIndex}`,
+              actor: rec.user_id || rec.full_name || rec.Account_Lead || "System",
+              source: rec.__sourceFile,
+              risk: Number(rec.risk_score || (rec.status === "CRITICAL" ? 95 : 20))
+            });
+          }
+        });
+        tl.sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+        state.timelineEvents = tl;
+        updateWorkflowStep("timeline", "COMPLETED", `Ordered ${tl.length} chronological events`);
+
+        // Human Approval Gate
+        if (state.requireHumanApproval) {
+          const approved = await waitForHumanApproval("report", "Human Approval Required: Authorize Executive Report & Presentation synthesis?");
+          if (!approved) {
+            updateWorkflowStep("report", "FAILED", "Declined by operator");
+            state.discoveries = foundDiscoveries;
+            state.isProcessing = false;
+            renderApp();
+            return;
+          }
+        }
+
+        // Report Synthesis
+        updateWorkflowStep("report", "PROCESSING", "Synthesizing executive intelligence report...");
+        state.aiReportMarkdown =
+          state.lang === "th"
+            ? `# รายงานวิเคราะห์อัจฉริยะ (AI INTELLIGENCE REPORT)\n\n## 1. ภาพรวมการประมวลผล\n- จำนวนไฟล์ที่วิเคราะห์: ${state.files.length} ไฟล์ (${allRecords.length} รายการ)\n- ความสัมพันธ์ข้ามไฟล์ที่พบ: ${foundRelations.length} กลุ่ม\n- รายการผิดปกติและข้อมูลซ้ำ: ${foundDiscoveries.length} รายการ\n\n## 2. ความสัมพันธ์ข้ามไฟล์ (Cross-File Links)\n${foundRelations.map(r => `- **${r.entity}**: เชื่อมโยงใน ${r.files.join(" ↔ ")} (${r.count} รายการ)`).join("\n") || "- ไม่พบคีย์เชื่อมโยงข้ามไฟล์"}\n\n## 3. รายการแจ้งเตือนสำคัญ\n${foundDiscoveries.map(d => `- **[${d.type}]** ${d.title}: ${d.summary}`).join("\n")}`
+            : `# AI INTELLIGENCE EXECUTIVE REPORT\n\n## 1. Processing Overview\n- Files Analyzed: ${state.files.length} (${allRecords.length} records)\n- Cross-File Clusters: ${foundRelations.length}\n- Anomalies & Duplicates: ${foundDiscoveries.length}\n\n## 2. Cross-File Links\n${foundRelations.map(r => `- **${r.entity}**: Linked across ${r.files.join(" ↔ ")} (${r.count} records)`).join("\n") || "- None"}\n\n## 3. Critical Alerts\n${foundDiscoveries.map(d => `- **[${d.type}]** ${d.title}: ${d.summary}`).join("\n")}`;
+
+        state.discoveries = foundDiscoveries;
+        updateWorkflowStep("report", "COMPLETED", "Executive report generated");
+        updateWorkflowStep("export", "COMPLETED", "All export formats ready");
+        logActivity("Full AI Automation Workflow completed successfully", "success", true);
+      } finally {
+        state.isProcessing = false;
+        renderApp();
+      }
+    }
+
+    // ========================================================================
+    // MODULE 11: GROUNDED AI ANALYST CHAT ENGINE (ZERO HALLUCINATION)
+    // ========================================================================
+    async function handleAnalystChat(customQuery) {
+      const inputEl = document.getElementById("analyst-input");
+      const query = (customQuery || (inputEl ? inputEl.value : "")).trim();
+      if (!query) return;
+      if (inputEl) inputEl.value = "";
+
+      const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.chatMessages.push({ role: "user", text: query, time: nowStr });
+      logActivity(`AI Analyst Query: "${query}"`, "info", false);
+      renderApp();
+
+      const q = query.toLowerCase();
+      const targetWb = state.excelWorkbooks.find(w => w.id === state.selectedWorkbookId) || state.excelWorkbooks[0];
+
+      // Deterministic Grounded Answers directly from actual ingested Excel/Workspace data
+      let reply = "";
+      if (targetWb) {
+        const sheets = Object.entries(targetWb.sheets);
+        const totalRowsAll = sheets.reduce((s, [, r]) => s + r.length, 0);
+        const largestSheet = [...sheets].sort((a, b) => b[1].length - a[1].length)[0];
+
+        if (q.includes("กี่รายการ") || q.includes("how many") || q.includes("จำนวน")) {
+          reply =
+            state.lang === "th"
+              ? `[ข้อมูลจริงจากไฟล์ ${targetWb.name}] มีข้อมูลทั้งหมด ${totalRowsAll} รายการ จาก ${sheets.length} Sheet ดังนี้: ${sheets.map(([s, r]) => `${s} (${r.length} แถว)`).join(", ")}`
+              : `[Verified Data from ${targetWb.name}] Total of ${totalRowsAll} records across ${sheets.length} sheet(s): ${sheets.map(([s, r]) => `${s} (${r.length} rows)`).join(", ")}.`;
+        } else if (q.includes("sheet ไหน") || q.includes("มากที่สุด") || q.includes("largest")) {
+          reply =
+            state.lang === "th"
+              ? `[ข้อมูลจริง] Sheet ที่มีข้อมูลมากที่สุดในไฟล์ "${targetWb.name}" คือ "${largestSheet[0]}" โดยมีจำนวน ${largestSheet[1].length} แถว`
+              : `[Verified Data] The sheet with the highest record count in "${targetWb.name}" is "${largestSheet[0]}" with ${largestSheet[1].length} rows.`;
+        } else if (q.includes("ซ้ำ") || q.includes("duplicate")) {
+          if (!state.excelAnalysisResult) await runAiExcelAnalysis();
+          const dups = state.excelAnalysisResult?.duplicateRows || [];
+          reply =
+            dups.length > 0
+              ? (state.lang === "th"
+                  ? `[ตรวจพบข้อมูลซ้ำจริง] พบแถวข้อมูลซ้ำจำนวน ${dups.length} แถว ใน Sheet "${state.excelAnalysisResult.analyzedSheet}" ได้แก่ แถวที่ ${dups.map(d => `${d.rowNumber} (ซ้ำกับแถว ${d.duplicateOfRow})`).join(", ")}`
+                  : `[Verified Duplicates] Found ${dups.length} duplicate row(s) in "${state.excelAnalysisResult.analyzedSheet}": Row #${dups.map(d => `${d.rowNumber} (matches Row #${d.duplicateOfRow})`).join(", ")}.`)
+              : (state.lang === "th" ? "ไม่พบแถวข้อมูลซ้ำซ้อนใน Sheet ที่ตรวจสอบครับ" : "Zero duplicate rows detected in the analyzed sheet.");
+        } else if (q.includes("แนวโน้ม") || q.includes("trend") || q.includes("สรุป") || q.includes("summary")) {
+          if (!state.excelAnalysisResult) await runAiExcelAnalysis();
+          reply = `${state.excelAnalysisResult.verifiedFacts.join("\n")}\n\n${state.excelAnalysisResult.aiObservations}`;
+        }
+      }
+
+      if (!reply) {
+        if (q.includes("วิเคราะห์") || q.includes("ความสัมพันธ์") || q.includes("timeline") || q.includes("รายงาน") || q.includes("powerpoint")) {
+          await runFullAutomationPipeline(query);
+          reply =
+            state.lang === "th"
+              ? `ดำเนินการ "${query}" เสร็จสมบูรณ์แล้วครับ ประมวลผลข้อมูลทั้งหมด ${state.files.length} ไฟล์ ตรวจพบความสัมพันธ์ ${state.relationships.length} กลุ่ม และอัปเดตรายงานเรียบร้อยแล้ว`
+              : `Completed "${query}". Processed ${state.files.length} file(s), mapped ${state.relationships.length} cross-file links, and updated intelligence reports.`;
+        } else {
+          // Try External AI API if configured, else provide grounded summary
+          try {
+            const contextData = targetWb ? JSON.stringify(targetWb.sheets).slice(0, 6000) : JSON.stringify(state.files).slice(0, 6000);
+            reply = await callExternalAI(
+              query,
+              `You are an Enterprise Data Analyst. Answer strictly using ONLY the provided dataset. Do NOT invent figures. Dataset: ${contextData}`
+            );
+          } catch {
+            reply =
+              state.lang === "th"
+                ? `ขณะนี้ระบบทำงานในโหมด Local Engine (ไม่ได้เชื่อมต่อ External AI API) คุณสามารถถามคำถามเชิงสถิติ เช่น "ข้อมูลทั้งหมดมีกี่รายการ", "Sheet ไหนมีข้อมูลมากที่สุด", "ค้นหาข้อมูลที่ซ้ำกัน" หรือกดปุ่ม START AI EXCEL ANALYSIS ได้ทันทีครับ`
+                : `Running in Local Engine Mode. Ask grounded questions like "How many total records?", "Which sheet has the most rows?", "Find duplicate records", or click START AI EXCEL ANALYSIS.`;
+          }
+        }
+      }
+
+      state.chatMessages.push({
+        role: "ai",
+        text: reply,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      renderApp();
+    }
+
+    // ========================================================================
+    // MODULE 12: NEURAL CORE CANVAS & CHART.JS RENDERERS
+    // ========================================================================
+    let neuralAnimId = null;
+    function initNeuralCoreCanvas() {
+      const canvas = document.getElementById("neural-core-canvas");
+      if (!canvas) return;
+      if (neuralAnimId) cancelAnimationFrame(neuralAnimId);
+
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = canvas.parentElement.clientWidth || 340);
+      let height = (canvas.height = canvas.parentElement.clientHeight || 300);
+
+      const nodes = Array.from({ length: 44 }, (_, i) => {
+        const phi = Math.acos(-1 + (2 * i) / 44);
+        const theta = Math.sqrt(44 * Math.PI) * phi;
+        return { x: Math.cos(theta) * Math.sin(phi), y: Math.sin(theta) * Math.sin(phi), z: Math.cos(phi) };
+      });
+
+      let angleY = 0;
+      const renderLoop = () => {
+        if (!document.getElementById("neural-core-canvas")) return;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width / 2;
+        const cy = height / 2;
+        const radius = Math.min(width, height) * 0.32;
+        angleY += state.isProcessing ? 0.02 : 0.006;
+
+        const grad = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.45);
+        grad.addColorStop(0, state.isProcessing ? "rgba(139, 92, 246, 0.35)" : "rgba(34, 211, 238, 0.28)");
+        grad.addColorStop(1, "rgba(3, 7, 18, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        const projected = nodes.map(n => {
+          const x1 = n.x * Math.cos(angleY) - n.z * Math.sin(angleY);
+          const z1 = n.z * Math.cos(angleY) + n.x * Math.sin(angleY);
+          const scale = 2.3 / (2.3 - z1);
+          return { px: cx + x1 * radius * scale, py: cy + n.y * radius * scale, z: z1 };
+        });
+
+        for (let i = 0; i < projected.length; i++) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const dist = Math.hypot(projected[i].px - projected[j].px, projected[i].py - projected[j].py);
+            if (dist < radius * 0.6) {
+              ctx.beginPath();
+              ctx.moveTo(projected[i].px, projected[i].py);
+              ctx.lineTo(projected[j].px, projected[j].py);
+              ctx.strokeStyle = state.isProcessing ? "rgba(167, 139, 250, 0.28)" : "rgba(34, 211, 238, 0.25)";
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+        }
+
+        projected.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.px, p.py, p.z > 0 ? 2.6 : 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = p.z > 0 ? "#67e8f9" : "#3b82f6";
+          ctx.fill();
+        });
+
+        neuralAnimId = requestAnimationFrame(renderLoop);
+      };
+      neuralAnimId = requestAnimationFrame(renderLoop);
+    }
+
+    function renderExcelChartJs() {
+      const canvas = document.getElementById("excel-chartjs-canvas");
+      if (!canvas || typeof Chart === "undefined") return;
+
+      const targetWb = state.excelWorkbooks.find(w => w.id === state.selectedWorkbookId) || state.excelWorkbooks[0];
+      if (!targetWb) return;
+      const rows = targetWb.sheets[state.selectedSheetName] || [];
+      if (!rows.length) return;
+
+      const cols = Object.keys(rows[0]);
+      const labelCol = cols.includes(state.chartConfig.labelCol) ? state.chartConfig.labelCol : cols[0];
+      const valueCol = cols.includes(state.chartConfig.valueCol) ? state.chartConfig.valueCol : cols[1] || cols[0];
+
+      const slice = rows.slice(0, 15);
+      const labels = slice.map((r, i) => String(r[labelCol] ?? `Row ${i + 1}`));
+      const values = slice.map(r => Number(r[valueCol]) || 0);
+
+      if (state.chartInstance) {
+        state.chartInstance.destroy();
+      }
+
+      const isArea = state.chartConfig.type === "area";
+      const chartType = isArea ? "line" : state.chartConfig.type;
+
+      const dataset =
+        chartType === "scatter"
+          ? {
+              label: `${labelCol} vs ${valueCol}`,
+              data: slice.map((r, idx) => ({ x: Number(r[labelCol]) || idx + 1, y: Number(r[valueCol]) || 0 })),
+              backgroundColor: "#22d3ee",
+              borderColor: "#a78bfa",
+              pointRadius: 6
+            }
+          : {
+              label: valueCol,
+              data: values,
+              backgroundColor: [
+                "rgba(34, 211, 238, 0.75)",
+                "rgba(129, 140, 248, 0.75)",
+                "rgba(167, 139, 250, 0.75)",
+                "rgba(52, 211, 153, 0.75)",
+                "rgba(56, 189, 248, 0.75)",
+                "rgba(244, 114, 182, 0.75)",
+                "rgba(251, 191, 36, 0.75)"
+              ],
+              borderColor: "#22d3ee",
+              borderWidth: 2,
+              fill: isArea,
+              tension: 0.35
+            };
+
+      state.chartInstance = new Chart(canvas.getContext("2d"), {
+        type: chartType,
+        data: { labels, datasets: [dataset] },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: "#cbd5e1", font: { size: 11 } } },
+            title: { display: true, text: state.chartConfig.title, color: "#67e8f9", font: { size: 13 } }
+          },
+          scales:
+            chartType === "pie" || chartType === "doughnut"
+              ? {}
+              : {
+                  x: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(30, 41, 59, 0.6)" } },
+                  y: { ticks: { color: "#94a3b8" }, grid: { color: "rgba(30, 41, 59, 0.6)" } }
+                }
+        }
+      });
+    }
+
+    // ========================================================================
+    // MODULE 13: UI NAVIGATION, CHROME & VIEW RENDERERS
+    // ========================================================================
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.getElementById("btn-lang-th").className =
+        lang === "th"
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.4)]"
+          : "px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white";
+      document.getElementById("btn-lang-en").className =
+        lang === "en"
+          ? "px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.4)]"
+          : "px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white";
+      renderApp();
+    }
+
+    function setActiveTab(tabId) {
+      state.activeTab = tabId;
+      toggleMobileSidebar(false);
+      renderApp();
+    }
+
+    function toggleSidebarCollapse() {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      const sb = document.getElementById("sidebar");
+      sb.classList.toggle("w-68", !state.sidebarCollapsed);
+      sb.classList.toggle("w-20", state.sidebarCollapsed);
+      document.querySelectorAll(".sidebar-label").forEach(el => {
+        el.classList.toggle("hidden", state.sidebarCollapsed);
+      });
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("mobile-backdrop");
+      if (open) {
+        sb.classList.remove("-translate-x-full");
+        bd.classList.remove("hidden");
+      } else {
+        sb.classList.add("-translate-x-full");
+        bd.classList.add("hidden");
+      }
+    }
+
+    function openDiscoveryModal(idx) {
+      const item = state.discoveries[idx];
+      if (!item) return;
+      document.getElementById("modal-disc-type").textContent = item.type;
+      document.getElementById("modal-disc-title").textContent = item.title;
+      document.getElementById("modal-disc-summary").textContent = item.summary;
+      document.getElementById("modal-disc-source").textContent = `SOURCE: ${item.sourceFile}`;
+      document.getElementById("modal-disc-raw").textContent = JSON.stringify(item.rawRecord, null, 2);
+      const modal = document.getElementById("discovery-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDiscoveryModal() {
+      const modal = document.getElementById("discovery-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateStatusChrome() {
+      const totalRows = state.files.reduce((s, f) => s + f.records.length, 0);
+      const statsText = document.getElementById("sidebar-stats-text");
+      if (statsText) statsText.textContent = `${state.files.length} Files • ${totalRows} Rows`;
+
+      const dot = document.getElementById("sidebar-status-dot");
+      const txt = document.getElementById("sidebar-status-text");
+      const hPill = document.getElementById("header-status-pill");
+      const hDot = document.getElementById("header-status-dot");
+      const hLbl = document.getElementById("header-status-label");
+
+      if (state.aiConnected) {
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full shrink-0 bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse";
+        if (txt) txt.textContent = "AI API ONLINE";
+        if (hPill) hPill.className = "hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border bg-emerald-950/50 border-emerald-500/40 text-emerald-300";
+        if (hDot) hDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        if (hLbl) hLbl.textContent = "API ONLINE";
+      } else {
+        if (dot) dot.className = "w-2.5 h-2.5 rounded-full shrink-0 bg-amber-400 shadow-[0_0_10px_#fbbf24]";
+        if (txt) txt.textContent = "LOCAL ENGINE READY";
+        if (hPill) hPill.className = "hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono border bg-amber-950/50 border-amber-500/40 text-amber-300";
+        if (hDot) hDot.className = "w-2 h-2 rounded-full bg-amber-400";
+        if (hLbl) hLbl.textContent = "LOCAL ENGINE";
+      }
+    }
+
+    function renderSidebar() {
+      const t = TRANSLATIONS[state.lang];
+      const navItems = [
+        { id: "overview", label: t.nav.overview, icon: "layout-dashboard" },
+        { id: "excelIntel", label: t.nav.excelIntel, icon: "file-spreadsheet", badge: state.excelWorkbooks.length || "EXCEL" },
+        { id: "assistant", label: t.nav.assistant, icon: "bot" },
+        { id: "automation", label: t.nav.automation, icon: "cpu" },
+        { id: "workflow", label: t.nav.workflow, icon: "git-branch" },
+        { id: "analysis", label: t.nav.analysis, icon: "database" },
+        { id: "detection", label: t.nav.detection, icon: "sparkles", badge: state.discoveries.length || null },
+        { id: "graph", label: t.nav.graph, icon: "network", badge: state.relationships.length || null },
+        { id: "timeline", label: t.nav.timeline, icon: "clock" },
+        { id: "reports", label: t.nav.reports, icon: "file-text" },
+        { id: "presentation", label: t.nav.presentation, icon: "presentation", badge: state.slides.length || null },
+        { id: "logs", label: t.nav.logs, icon: "terminal" },
+        { id: "settings", label: t.nav.settings, icon: "settings" }
+      ];
+
+      const navContainer = document.getElementById("sidebar-nav");
+      navContainer.innerHTML = navItems
+        .map(item => {
+          const isActive = state.activeTab === item.id;
+          return `
+            <button onclick="setActiveTab('${item.id}')" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+            isActive ? "nav-item-active" : "text-slate-400 hover:text-slate-100 hover:bg-slate-900/70 border border-transparent"
+          }">
+              <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0 ${isActive ? "text-cyan-400" : "text-slate-400"}"></i>
+              <span class="sidebar-label truncate flex-1 text-left ${state.sidebarCollapsed ? "hidden" : ""}">${escapeHTML(item.label)}</span>
+              ${
+                item.badge && !state.sidebarCollapsed
+                  ? `<span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">${item.badge}</span>`
+                  : ""
+              }
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderExportToolbarHTML() {
+      return `
+        <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-900/80 border border-cyan-500/25 no-print">
+          <span class="text-xs font-bold uppercase tracking-wider text-cyan-300 mr-1">Export:</span>
+          <button onclick="exportDataFormat('xlsx')" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-300 cursor-pointer">Excel (.xlsx)</button>
+          <button onclick="exportDataFormat('csv')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-cyan-500/40 hover:border-cyan-400 text-cyan-200 cursor-pointer">CSV (.csv)</button>
+          <button onclick="exportDataFormat('json')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-500/40 hover:border-amber-400 text-amber-200 cursor-pointer">JSON (.json)</button>
+          <button onclick="exportDataFormat('txt')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-600 hover:border-slate-400 text-slate-200 cursor-pointer">TXT (.txt)</button>
+          <button onclick="exportDataFormat('pptx')" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-violet-500/50 bg-violet-500/15 hover:bg-violet-500/30 text-violet-200 cursor-pointer">PowerPoint (.pptx)</button>
+        </div>
+      `;
+    }
+
+    function renderExcelIntelligenceHTML() {
+      const isTh = state.lang === "th";
+      const targetWb = state.excelWorkbooks.find(w => w.id === state.selectedWorkbookId) || state.excelWorkbooks[0] || null;
+      const sheetNames = targetWb ? Object.keys(targetWb.sheets) : [];
+      const activeSheet = targetWb && targetWb.sheets[state.selectedSheetName] ? state.selectedSheetName : sheetNames[0] || "";
+      const sheetRows = targetWb ? targetWb.sheets[activeSheet] || [] : [];
+      const sheetCols = sheetRows[0] ? Object.keys(sheetRows[0]) : [];
+      const r = state.excelAnalysisResult;
+
+      return `
+        <div class="space-y-6">
+          <!-- Hero Header & Primary Actions -->
+          <div class="rounded-3xl bg-gradient-to-br from-slate-900/90 via-[#07112b]/95 to-indigo-950/85 border border-cyan-500/30 p-6 space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono">
+                  ✓ ${isTh ? "DATA INTEGRITY: แยกผลคำนวณจริงจากข้อสังเกตของ AI 100%" : "DATA INTEGRITY: Grounded Calculations Separated from AI Observations"}
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-white mt-2">AI EXCEL INTELLIGENCE & PRESENTATION GENERATOR</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                  ${isTh ? "อัปโหลดไฟล์ .xlsx, .xls, .csv อ่านทุก Sheet วิเคราะห์เชิงสถิติ สร้างกราฟ Chart.js และส่งออก PowerPoint (.pptx) จริง" : "Upload .xlsx, .xls, .csv workbooks, inspect all sheets, compute statistical metrics, build Chart.js charts, and export real .pptx decks."}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="runAiExcelAnalysis()" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white shadow-[0_0_25px_rgba(6,182,212,0.45)] cursor-pointer">
+                  START AI EXCEL ANALYSIS
+                </button>
+                <button onclick="generatePowerPointSlides()" ${!r ? "disabled" : ""} class="px-5 py-3 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white shadow-[0_0_25px_rgba(168,85,247,0.4)] cursor-pointer disabled:opacity-40">
+                  GENERATE AI POWERPOINT
+                </button>
+              </div>
+            </div>
+
+            <!-- 8-Stage Visual Workflow Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-2">
+              ${["UPLOAD EXCEL", "READ ALL SHEETS", "EXTRACT DATA", "AI ANALYSIS", "GENERATE CHARTS", "CREATE SLIDES", "PREVIEW SLIDES", "EXPORT .PPTX"]
+                .map((lbl, idx) => {
+                  const done = state.excelWorkflowStage >= idx + 1;
+                  return `
+                    <div class="p-2.5 rounded-xl border text-center ${
+                      done ? "bg-emerald-950/35 border-emerald-500/50 text-emerald-300" : "bg-slate-950/60 border-slate-800 text-slate-500"
+                    }">
+                      <div class="text-[9px] font-mono">STEP 0${idx + 1}</div>
+                      <div class="text-[10px] font-bold mt-0.5">${lbl}</div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Upload Zone & Sheet/Column Selector -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm sm:text-base font-bold text-white">1. Excel Workbook Upload (.xlsx, .xls, .csv)</h3>
+                <button onclick="loadSampleExcelWorkbook()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-500/20 hover:bg-violet-500/30 text-violet-200 border border-violet-500/40 cursor-pointer">
+                  ${isTh ? "โหลดไฟล์ Excel ตัวอย่าง" : "Load Sample Excel"}
+                </button>
+              </div>
+
+              <label
+                ondragover="event.preventDefault()"
+                ondrop="event.preventDefault(); handleExcelFileUpload(event.dataTransfer.files)"
+                class="flex flex-col items-center justify-center p-6 rounded-2xl border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 bg-slate-950/70 hover:bg-slate-900/80 transition-all cursor-pointer text-center"
+              >
+                <span class="text-2xl mb-1">📊</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-200">
+                  ${isTh ? "ลากและวางไฟล์ .xlsx, .xls หรือ .csv ที่นี่ หรือคลิกเพื่อเลือกไฟล์" : "Drag & drop .xlsx, .xls, or .csv files here, or click to browse"}
+                </span>
+                <span class="text-[11px] text-slate-500 mt-1">รองรับภาษาไทย/อังกฤษ • อ่านทุก Sheet อัตโนมัติ</span>
+                <input type="file" multiple accept=".xlsx,.xls,.csv" onchange="handleExcelFileUpload(this.files)" class="hidden" />
+              </label>
+
+              <div class="space-y-2 max-h-48 overflow-y-auto">
+                ${state.excelWorkbooks
+                  .map(wb => {
+                    const sCount = Object.keys(wb.sheets).length;
+                    const rCount = Object.values(wb.sheets).reduce((s, arr) => s + arr.length, 0);
+                    const isSel = targetWb && targetWb.id === wb.id;
+                    return `
+                      <div onclick="state.selectedWorkbookId='${wb.id}'; state.selectedSheetName=Object.keys(state.excelWorkbooks.find(x=>x.id==='${wb.id}').sheets)[0]; renderApp();" class="p-3 rounded-2xl border flex items-center justify-between gap-2 cursor-pointer ${
+                      isSel ? "bg-cyan-950/40 border-cyan-400/60" : "bg-slate-950/80 border-slate-800"
+                    }">
+                        <div class="min-w-0">
+                          <div class="text-xs sm:text-sm font-bold text-white truncate">${escapeHTML(wb.name)}</div>
+                          <div class="text-[11px] text-slate-400">Size: ${wb.size} • <span class="text-cyan-300">${sCount} Sheet(s)</span> • <span class="text-violet-300">${rCount} Rows</span></div>
+                        </div>
+                        <button onclick="event.stopPropagation(); removeExcelWorkbook('${wb.id}')" class="px-2 py-1 rounded text-xs text-rose-400 hover:bg-rose-950/50 cursor-pointer">✕</button>
+                      </div>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Sheet & Column Selector -->
+            <div class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+              <h3 class="text-sm sm:text-base font-bold text-white">2. ${isTh ? "เลือก Sheet และคอลัมน์เป้าหมาย" : "Select Target Sheet & Columns"}</h3>
+              ${
+                !targetWb
+                  ? `<div class="p-8 rounded-2xl bg-slate-950/60 border border-slate-800 text-center text-xs text-slate-400">กรุณาอัปโหลดไฟล์ Excel หรือกดโหลดไฟล์ตัวอย่างด้านซ้าย</div>`
+                  : `
+                    <div>
+                      <div class="text-xs text-slate-400 mb-1.5">Sheets (${sheetNames.length}):</div>
+                      <div class="flex flex-wrap gap-2">
+                        ${sheetNames
+                          .map(
+                            sName => `
+                            <button onclick="state.selectedSheetName='${escapeHTML(sName)}'; state.selectedExcelColumns=Object.keys(state.excelWorkbooks.find(x=>x.id==='${targetWb.id}').sheets['${escapeHTML(sName)}'][0] || {}); renderApp();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
+                              activeSheet === sName ? "bg-violet-500/25 border-violet-400 text-violet-200" : "bg-slate-950 border-slate-800 text-slate-400"
+                            }">
+                              ${escapeHTML(sName)} (${targetWb.sheets[sName].length} rows)
+                            </button>
+                          `
+                          )
+                          .join("")}
+                      </div>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-400 mb-1.5">Columns (${state.selectedExcelColumns.length}/${sheetCols.length}):</div>
+                      <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+                        ${sheetCols
+                          .map(col => {
+                            const checked = state.selectedExcelColumns.includes(col);
+                            return `
+                              <button onclick="toggleExcelColumn('${escapeHTML(col)}')" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer ${
+                              checked ? "bg-cyan-500/20 border-cyan-400/60 text-cyan-200" : "bg-slate-900 border-slate-800 text-slate-500"
+                            }">
+                                ${checked ? "✓ " : "+ "}${escapeHTML(col)}
+                              </button>
+                            `;
+                          })
+                          .join("")}
+                      </div>
+                    </div>
+                  `
+              }
+            </div>
+          </div>
+
+          <!-- Sheet Data Preview Table (Before / During Analysis) -->
+          ${
+            sheetRows.length > 0
+              ? `
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-white">3. ${isTh ? `ตัวอย่างข้อมูล Sheet "${activeSheet}" (${sheetRows.length} แถว, ${sheetCols.length} คอลัมน์)` : `Sheet Preview: "${activeSheet}" (${sheetRows.length} rows, ${sheetCols.length} cols)`}</h3>
+                    ${renderExportToolbarHTML()}
+                  </div>
+                  <div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/85 max-h-64">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="border-b border-slate-800 bg-slate-900 text-cyan-300 font-mono">
+                          <th class="p-2.5">#</th>
+                          ${sheetCols.map(c => `<th class="p-2.5">${escapeHTML(c)}</th>`).join("")}
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-800/70">
+                        ${sheetRows
+                          .slice(0, 15)
+                          .map(
+                            (row, idx) => `
+                            <tr class="hover:bg-cyan-500/5">
+                              <td class="p-2.5 font-mono text-slate-500">${idx + 1}</td>
+                              ${sheetCols.map(c => `<td class="p-2.5 text-slate-200 whitespace-nowrap">${escapeHTML(row[c])}</td>`).join("")}
+                            </tr>
+                          `
+                          )
+                          .join("")}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              `
+              : ""
+          }
+
+          <!-- Excel Intelligence Analysis Dashboard -->
+          ${
+            r
+              ? `
+                <div class="space-y-6">
+                  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="glass-panel p-4 rounded-2xl border-cyan-500/40">
+                      <div class="text-[10px] font-mono text-slate-400">TOTAL RECORDS</div>
+                      <div class="text-2xl font-black text-white mt-1">${r.totalRecordsSheet}</div>
+                      <div class="text-[11px] text-cyan-300">All Sheets: ${r.totalRecordsAllSheets}</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-violet-500/40">
+                      <div class="text-[10px] font-mono text-slate-400">TOTAL SHEETS</div>
+                      <div class="text-2xl font-black text-white mt-1">${r.totalSheets}</div>
+                      <div class="text-[11px] text-violet-300 truncate">${escapeHTML(r.analyzedSheet)}</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-blue-500/40">
+                      <div class="text-[10px] font-mono text-slate-400">TOTAL COLUMNS</div>
+                      <div class="text-2xl font-black text-white mt-1">${r.totalColumns}</div>
+                      <div class="text-[11px] text-blue-300">${r.numericCols.length} Numeric</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-amber-500/40">
+                      <div class="text-[10px] font-mono text-slate-400">DUPLICATE RECORDS</div>
+                      <div class="text-2xl font-black text-amber-300 mt-1">${r.duplicateCount}</div>
+                      <div class="text-[11px] text-slate-400">Exact Row Match</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-rose-500/40">
+                      <div class="text-[10px] font-mono text-slate-400">MISSING VALUES</div>
+                      <div class="text-2xl font-black text-rose-300 mt-1">${r.missingCount}</div>
+                      <div class="text-[11px] text-slate-400">Null / Empty Cells</div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-emerald-500/40">
+                      <div class="text-[10px] font-mono text-slate-400">DATA QUALITY</div>
+                      <div class="text-2xl font-black text-emerald-300 mt-1">${r.dataQualityScore}%</div>
+                      <div class="text-[11px] text-slate-400">${r.allOutliers.length} Outlier(s)</div>
+                    </div>
+                  </div>
+
+                  <!-- Statistical Table + Separated Verified Facts vs AI Observations -->
+                  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-3">
+                      <h3 class="text-sm font-bold text-white">Statistical Computation Table (100% Exact Math)</h3>
+                      <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/90">
+                        <table class="w-full text-left text-xs">
+                          <thead>
+                            <tr class="border-b border-slate-800 bg-slate-900 text-cyan-300 font-mono">
+                              <th class="p-2.5">Column</th>
+                              <th class="p-2.5">Sum</th>
+                              <th class="p-2.5">Mean</th>
+                              <th class="p-2.5">Min</th>
+                              <th class="p-2.5">Max</th>
+                              <th class="p-2.5">Missing</th>
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-slate-800/70">
+                            ${r.columnStats
+                              .map(
+                                st => `
+                                <tr>
+                                  <td class="p-2.5 font-semibold text-white">${escapeHTML(st.column)}</td>
+                                  <td class="p-2.5 font-mono text-cyan-300">${st.type === "NUMERIC" ? st.sum.toLocaleString() : "-"}</td>
+                                  <td class="p-2.5 font-mono text-slate-200">${st.type === "NUMERIC" ? st.mean.toLocaleString() : "-"}</td>
+                                  <td class="p-2.5 font-mono text-slate-300">${st.type === "NUMERIC" ? st.min.toLocaleString() : "-"}</td>
+                                  <td class="p-2.5 font-mono text-slate-300">${st.type === "NUMERIC" ? st.max.toLocaleString() : "-"}</td>
+                                  <td class="p-2.5 font-mono text-amber-300">${st.missingCount}</td>
+                                </tr>
+                              `
+                              )
+                              .join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-3">
+                      <h3 class="text-sm font-bold text-white">Verified Facts vs AI Observations</h3>
+                      <div class="p-3.5 rounded-2xl bg-emerald-950/25 border border-emerald-500/35 text-xs text-emerald-200 space-y-1">
+                        <div class="font-bold text-emerald-300 uppercase text-[10px] font-mono">✓ VERIFIED MATHEMATICAL FACTS:</div>
+                        ${r.verifiedFacts.map(f => `<div>• ${escapeHTML(f)}</div>`).join("")}
+                      </div>
+                      <div class="p-3.5 rounded-2xl bg-violet-950/25 border border-violet-500/35 text-xs text-violet-200 whitespace-pre-wrap leading-relaxed">
+                        <div class="font-bold text-violet-300 uppercase text-[10px] font-mono mb-1">✦ AI ANALYTICAL OBSERVATIONS:</div>
+                        ${escapeHTML(r.aiObservations)}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `
+              : ""
+          }
+
+          <!-- Chart.js Interactive Visualization Builder -->
+          ${
+            sheetRows.length > 0
+              ? `
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <h3 class="text-base font-bold text-white">4. Chart.js Data Visualization Builder</h3>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <select onchange="state.chartConfig.type=this.value; renderExcelChartJs();" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-cyan-500/40 text-xs text-cyan-200">
+                        ${["bar", "line", "pie", "doughnut", "area", "scatter"]
+                          .map(t => `<option value="${t}" ${state.chartConfig.type === t ? "selected" : ""}>${t.toUpperCase()} CHART</option>`)
+                          .join("")}
+                      </select>
+                      <select onchange="state.chartConfig.labelCol=this.value; renderExcelChartJs();" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200">
+                        ${sheetCols.map(c => `<option value="${escapeHTML(c)}" ${state.chartConfig.labelCol === c ? "selected" : ""}>Label: ${escapeHTML(c)}</option>`).join("")}
+                      </select>
+                      <select onchange="state.chartConfig.valueCol=this.value; renderExcelChartJs();" class="px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-200">
+                        ${sheetCols.map(c => `<option value="${escapeHTML(c)}" ${state.chartConfig.valueCol === c ? "selected" : ""}>Value: ${escapeHTML(c)}</option>`).join("")}
+                      </select>
+                    </div>
+                  </div>
+                  <div class="h-72 w-full bg-slate-950/90 rounded-2xl p-4 border border-slate-800">
+                    <canvas id="excel-chartjs-canvas"></canvas>
+                  </div>
+                </div>
+              `
+              : ""
+          }
+
+          <!-- PowerPoint Slide Preview & Customizer -->
+          ${
+            state.slides.length > 0
+              ? renderPresentationSectionHTML()
+              : ""
+          }
+        </div>
+      `;
+    }
+
+    function toggleExcelColumn(col) {
+      if (state.selectedExcelColumns.includes(col)) {
+        state.selectedExcelColumns = state.selectedExcelColumns.filter(c => c !== col);
+      } else {
+        state.selectedExcelColumns.push(col);
+      }
+      renderApp();
+    }
+
+    function renderPresentationSectionHTML() {
+      if (state.slides.length === 0) {
+        return `
+          <div class="glass-panel rounded-3xl p-8 text-center space-y-3">
+            <h3 class="text-lg font-bold text-white">PowerPoint Presentation Generator (.pptx)</h3>
+            <p class="text-xs text-slate-400">Run AI Excel Analysis first, then click GENERATE AI POWERPOINT to build an editable 16:9 presentation.</p>
+            <button onclick="setActiveTab('excelIntel')" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white cursor-pointer">Open AI Excel Intelligence</button>
+          </div>
+        `;
+      }
+
+      const cur = state.slides[state.activeSlideIdx] || state.slides[0];
+      return `
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-white">5. PowerPoint Presentation Designer & Preview (${state.slides.length} Slides)</h3>
+              <p class="text-xs text-slate-400">Edit slide text, toggle charts/tables, select theme, and export real .pptx</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="state.slideTheme=this.value; renderApp();" class="px-3 py-2 rounded-xl bg-slate-950 border border-violet-500/40 text-xs text-violet-200">
+                <option value="Premium Dark Cyber" ${state.slideTheme === "Premium Dark Cyber" ? "selected" : ""}>Theme: Premium Dark Cyber</option>
+                <option value="Navy Blue Enterprise" ${state.slideTheme === "Navy Blue Enterprise" ? "selected" : ""}>Theme: Navy Blue Enterprise</option>
+                <option value="Modern Light Infographic" ${state.slideTheme === "Modern Light Infographic" ? "selected" : ""}>Theme: Modern Light Infographic</option>
+              </select>
+              <button onclick="exportRealPptx()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.4)] cursor-pointer">
+                Download PowerPoint (.pptx)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-4 space-y-2 max-h-96 overflow-y-auto">
+              ${state.slides
+                .map(
+                  (sl, idx) => `
+                  <div onclick="state.activeSlideIdx=${idx}; renderApp();" class="p-3 rounded-2xl border cursor-pointer ${
+                    state.activeSlideIdx === idx ? "bg-violet-950/50 border-violet-400 text-white" : "bg-slate-950/80 border-slate-800 text-slate-400"
+                  }">
+                    <div class="text-[10px] font-mono text-cyan-400">SLIDE 0${idx + 1} • ${escapeHTML(sl.type)}</div>
+                    <div class="text-xs font-bold truncate">${escapeHTML(sl.title)}</div>
+                  </div>
+                `
+                )
+                .join("")}
+            </div>
+
+            <div class="lg:col-span-8 space-y-4">
+              <div class="aspect-video rounded-2xl p-6 border border-cyan-400/40 flex flex-col justify-between ${
+                state.slideTheme === "Modern Light Infographic"
+                  ? "bg-slate-100 text-slate-900"
+                  : "bg-gradient-to-br from-[#050b1a] via-[#0b1536] to-[#19103c] text-white"
+              }">
+                <div class="flex justify-between text-[10px] font-mono opacity-75">
+                  <span>${escapeHTML(state.excelAnalysisResult?.workbookName || "AI Report")}</span>
+                  <span>SLIDE ${state.activeSlideIdx + 1} / ${state.slides.length}</span>
+                </div>
+                <div class="my-auto space-y-2">
+                  <h4 class="text-lg sm:text-xl font-black">${escapeHTML(cur.title)}</h4>
+                  <p class="text-xs text-cyan-400 font-semibold">${escapeHTML(cur.subtitle)}</p>
+                  <ul class="space-y-1.5 text-xs pt-2">
+                    ${cur.bullets.map(b => `<li>▸ ${escapeHTML(b)}</li>`).join("")}
+                  </ul>
+                  <div class="flex gap-2 pt-2">
+                    ${cur.includeChart ? `<span class="px-2 py-0.5 rounded text-[10px] bg-cyan-500/20 text-cyan-300 font-mono">[Chart Embedded in .pptx]</span>` : ""}
+                    ${cur.includeTable ? `<span class="px-2 py-0.5 rounded text-[10px] bg-violet-500/20 text-violet-300 font-mono">[Table Embedded in .pptx]</span>` : ""}
+                  </div>
+                </div>
+                <div class="h-1 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 rounded-full"></div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-2.5">
+                <input type="text" value="${escapeHTML(cur.title)}" oninput="state.slides[state.activeSlideIdx].title=this.value" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white" />
+                <textarea rows="3" oninput="state.slides[state.activeSlideIdx].bullets=this.value.split('\\n')" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200">${escapeHTML(cur.bullets.join("\n"))}</textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOverviewAndDashboardHTML() {
+      const t = TRANSLATIONS[state.lang];
+      const totalRows = state.files.reduce((s, f) => s + f.records.length, 0);
+      const completedSteps = state.workflowSteps.filter(s => s.status === "COMPLETED").length;
+      const pendingSteps = state.workflowSteps.filter(s => s.status === "REQUIRES_APPROVAL").length;
+      const selectedStep = state.workflowSteps.find(s => s.id === state.selectedStepId) || state.workflowSteps[0];
+
+      return `
+        <!-- Hero Section with Animated Neural Core -->
+        <section class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-900/90 via-[#070d24]/95 to-indigo-950/80 border border-cyan-500/25 p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-mono">
+                ✦ ${state.isProcessing ? "NEURAL ENGINE PROCESSING..." : state.aiConnected ? "AI API CONNECTED" : "LOCAL INTELLIGENCE CORE READY"}
+              </div>
+              <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-transparent">
+                ${t.brandTitle}
+              </h1>
+              <p class="text-xs sm:text-sm font-mono tracking-widest text-cyan-400 uppercase">${t.brandSubtitle}</p>
+              <p class="text-base sm:text-lg text-slate-300">"${t.heroDesc}"</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="setActiveTab('excelIntel')" class="px-5 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-[0_0_25px_rgba(6,182,212,0.4)] cursor-pointer">
+                  📊 Open AI Excel Intelligence
+                </button>
+                <button onclick="runFullAutomationPipeline()" class="px-4 py-3 rounded-xl font-semibold text-sm bg-slate-900/90 hover:bg-slate-800 text-cyan-200 border border-cyan-500/30 cursor-pointer">
+                  ▶ Run Full Automation
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 relative h-64 sm:h-72 flex items-center justify-center">
+              <canvas id="neural-core-canvas" class="w-full h-full block"></canvas>
+              <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-slate-950/85 border border-cyan-400/40 text-cyan-300">
+                  CORE v5.0 ACTIVE
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 Glass Control Center Cards -->
+        <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+          <div class="glass-panel glass-card-hover p-4 rounded-2xl border-emerald-500/30">
+            <div class="text-[10px] font-mono text-slate-400">AI STATUS</div>
+            <div class="text-xl font-black text-emerald-300 mt-1">${state.aiConnected ? "ONLINE" : "LOCAL READY"}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Zero-Backend Ready</div>
+          </div>
+          <div class="glass-panel glass-card-hover p-4 rounded-2xl border-cyan-500/30">
+            <div class="text-[10px] font-mono text-slate-400">EXCEL WORKBOOKS</div>
+            <div class="text-xl font-black text-white mt-1">${state.excelWorkbooks.length}</div>
+            <div class="text-[11px] text-cyan-300 mt-0.5">.xlsx / .xls / .csv</div>
+          </div>
+          <div class="glass-panel glass-card-hover p-4 rounded-2xl border-blue-500/30">
+            <div class="text-[10px] font-mono text-slate-400">COMPLETED STAGES</div>
+            <div class="text-xl font-black text-white mt-1">${completedSteps}/8</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Pipeline Progress</div>
+          </div>
+          <div class="glass-panel glass-card-hover p-4 rounded-2xl border-amber-500/30">
+            <div class="text-[10px] font-mono text-slate-400">PENDING APPROVAL</div>
+            <div class="text-xl font-black text-amber-300 mt-1">${pendingSteps}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Human-in-the-Loop</div>
+          </div>
+          <div class="glass-panel glass-card-hover p-4 rounded-2xl border-indigo-500/30">
+            <div class="text-[10px] font-mono text-slate-400">DATA PROCESSED</div>
+            <div class="text-xl font-black text-white mt-1">${totalRows}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${state.files.length} Active Sources</div>
+          </div>
+          <div class="glass-panel glass-card-hover p-4 rounded-2xl border-fuchsia-500/30">
+            <div class="text-[10px] font-mono text-slate-400">DISCOVERIES</div>
+            <div class="text-xl font-black text-violet-300 mt-1">${state.discoveries.length}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${state.relationships.length} Entity Links</div>
+          </div>
+        </section>
+
+        <!-- AI Analyst Chat & Workflow Pipeline -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+          <div class="xl:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white mb-3">AI ANALYST & COMMAND CENTER</h2>
+              <div class="h-56 overflow-y-auto space-y-2.5 pr-1 mb-3">
+                ${state.chatMessages
+                  .map(
+                    m => `
+                    <div class="flex flex-col ${m.role === "user" ? "items-end" : "items-start"}">
+                      <div class="max-w-[88%] rounded-2xl px-4 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
+                        m.role === "user" ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white" : "bg-slate-950/90 border border-slate-800 text-slate-200"
+                      }">${escapeHTML(m.text)}</div>
+                      <span class="text-[10px] text-slate-500 mt-0.5">${m.time}</span>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${["ข้อมูลทั้งหมดมีกี่รายการ", "Sheet ไหนมีข้อมูลมากที่สุด", "ค้นหาข้อมูลที่ซ้ำกัน", "วิเคราะห์แนวโน้มข้อมูล"]
+                  .map(
+                    q => `<button onclick="handleAnalystChat('${q}')" class="px-2.5 py-1 rounded-lg text-[11px] bg-slate-950 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/25 cursor-pointer">+ ${q}</button>`
+                  )
+                  .join("")}
+              </div>
+              <div class="flex items-center gap-2 p-1.5 rounded-2xl bg-slate-950 border border-cyan-400/50 command-bar-glow">
+                <input id="analyst-input" type="text" onkeydown="if(event.key==='Enter') handleAnalystChat()" placeholder="สอบถามข้อมูลจากไฟล์ Excel หรือสั่งงาน AI..." class="flex-1 bg-transparent px-3 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none" />
+                <button onclick="handleAnalystChat()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-xs font-bold cursor-pointer">ส่งคำสั่ง</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Workflow Pipeline -->
+          <div class="xl:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-white">AI AUTOMATION WORKFLOW PIPELINE</h2>
+              <button onclick="runFullAutomationPipeline()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 cursor-pointer">▶ Start</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${state.workflowSteps
+                .map((st, idx) => {
+                  const styleMap = {
+                    WAITING: "border-slate-800 bg-slate-950/60 text-slate-400",
+                    PROCESSING: "border-cyan-400 bg-cyan-950/40 text-cyan-200 animate-pulse",
+                    COMPLETED: "border-emerald-500/50 bg-emerald-950/25 text-emerald-300",
+                    FAILED: "border-rose-500/60 bg-rose-950/30 text-rose-300",
+                    REQUIRES_APPROVAL: "border-amber-400 bg-amber-950/40 text-amber-200"
+                  }[st.status];
+                  return `
+                    <button onclick="state.selectedStepId='${st.id}'; renderApp();" class="p-3 rounded-2xl border text-left cursor-pointer ${styleMap}">
+                      <div class="text-[9px] font-mono">0${idx + 1} • ${st.status}</div>
+                      <div class="text-[11px] font-bold text-white mt-1">${t.workflowSteps[st.id]}</div>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-slate-300"><strong class="text-cyan-400">${t.workflowSteps[selectedStep.id]}:</strong> ${escapeHTML(selectedStep.detail)}</div>
+              ${
+                selectedStep.status === "REQUIRES_APPROVAL"
+                  ? `<div class="flex gap-2">
+                      <button onclick="resolveHumanApproval(true)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 cursor-pointer">Approve</button>
+                      <button onclick="resolveHumanApproval(false)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 cursor-pointer">Reject</button>
+                    </div>`
+                  : ""
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Discoveries & Activity Logs -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+            <h2 class="text-base font-bold text-white">SMART INTELLIGENCE CARDS (${state.discoveries.length})</h2>
+            ${
+              state.discoveries.length === 0
+                ? `<div class="p-6 rounded-2xl bg-slate-950/60 border border-slate-800 text-center text-xs text-slate-400">ยังไม่มีผลการค้นพบ กดรันการวิเคราะห์เพื่อเริ่มต้น</div>`
+                : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto">
+                    ${state.discoveries
+                      .map(
+                        (d, idx) => `
+                        <div onclick="openDiscoveryModal(${idx})" class="p-3.5 rounded-2xl border border-cyan-500/35 bg-slate-950/80 hover:border-cyan-400 cursor-pointer">
+                          <div class="text-[10px] font-mono text-cyan-300 font-bold">${escapeHTML(d.type)}</div>
+                          <div class="text-xs font-bold text-white mt-1">${escapeHTML(d.title)}</div>
+                          <div class="text-[11px] text-slate-400 mt-1 line-clamp-2">${escapeHTML(d.summary)}</div>
+                        </div>
+                      `
+                      )
+                      .join("")}
+                  </div>`
+            }
+          </div>
+
+          <div class="lg:col-span-5 glass-panel rounded-3xl p-5 sm:p-6 space-y-3">
+            <h2 class="text-base font-bold text-white">REAL-TIME ACTIVITY LOGS</h2>
+            <div class="space-y-2 max-h-72 overflow-y-auto">
+              ${
+                state.activityLogs.length === 0
+                  ? `<div class="p-6 rounded-2xl bg-slate-950/60 border border-slate-800 text-center text-xs text-slate-400">System standing by...</div>`
+                  : state.activityLogs
+                      .map(
+                        l => `
+                        <div class="text-xs border-l-2 border-cyan-500/50 pl-3 py-0.5">
+                          <span class="font-mono text-[11px] text-cyan-400 mr-2">${l.time}</span>
+                          <span class="text-slate-300">${escapeHTML(l.message)}</span>
+                        </div>
+                      `
+                      )
+                      .join("")
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettingsHTML() {
+      return `
+        <div class="max-w-2xl glass-panel rounded-3xl p-6 space-y-5">
+          <h2 class="text-lg font-bold text-white">External AI API & Security Settings</h2>
+          <div class="p-3.5 rounded-2xl bg-amber-950/30 border border-amber-500/40 text-xs text-amber-200 leading-relaxed">
+            <strong>Security Best Practice:</strong> ระบบนี้ไม่มีการฝัง Secret API Key ไว้ในโค้ด สำหรับการใช้งานระดับ Production แนะนำให้ชี้ <code>API Endpoint</code> ไปยัง <strong>Backend Proxy</strong> ขององค์กรเพื่อปกป้อง API Key
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">AI API Endpoint (Direct or Enterprise Backend Proxy URL)</label>
+              <input id="settings-endpoint" type="text" value="${escapeHTML(state.apiEndpoint)}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">API Key (Optional — Stored in Runtime Memory Only)</label>
+              <input id="settings-apikey" type="password" value="${escapeHTML(state.apiKey)}" placeholder="Enter API Key or leave empty if using Backend Proxy" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white" />
+            </div>
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-950/80 border border-slate-800">
+              <span class="text-xs text-slate-200">Require Human Approval before Executive Report synthesis</span>
+              <input type="checkbox" ${state.requireHumanApproval ? "checked" : ""} onchange="state.requireHumanApproval=this.checked" class="w-4 h-4 accent-cyan-500" />
+            </div>
+            <button onclick="testAiApiConnection()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 cursor-pointer">
+              Test & Save Connection
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      renderSidebar();
+      updateStatusChrome();
+
+      const viewport = document.getElementById("main-viewport");
+      if (!viewport) return;
+
+      if (state.activeTab === "excelIntel") {
+        viewport.innerHTML = renderExcelIntelligenceHTML();
+        setTimeout(renderExcelChartJs, 30);
+      } else if (state.activeTab === "presentation") {
+        viewport.innerHTML = renderPresentationSectionHTML();
+      } else if (state.activeTab === "settings") {
+        viewport.innerHTML = renderSettingsHTML();
+      } else if (state.activeTab === "analysis") {
+        const activeF = state.files.find(f => f.id === state.selectedFileId) || state.files[0];
+        const cols = activeF && activeF.records[0] ? Object.keys(activeF.records[0]) : [];
+        viewport.innerHTML = `
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg font-bold text-white">Multi-File Data Inspector</h2>
+              ${renderExportToolbarHTML()}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${state.files
+                .map(
+                  f => `<button onclick="state.selectedFileId='${f.id}'; renderApp();" class="px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer ${
+                    activeF?.id === f.id ? "bg-cyan-500/20 border-cyan-400 text-cyan-200" : "bg-slate-950 border-slate-800 text-slate-400"
+                  }">${escapeHTML(f.name)} (${f.records.length})</button>`
+                )
+                .join("")}
+            </div>
+            ${
+              activeF
+                ? `<div class="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950/90">
+                    <table class="w-full text-left text-xs">
+                      <thead><tr class="border-b border-slate-800 bg-slate-900 text-cyan-300 font-mono"><th class="p-2.5">#</th>${cols.map(c => `<th class="p-2.5">${escapeHTML(c)}</th>`).join("")}</tr></thead>
+                      <tbody class="divide-y divide-slate-800/70">
+                        ${activeF.records.map((r, i) => `<tr><td class="p-2.5 font-mono text-slate-500">${i + 1}</td>${cols.map(c => `<td class="p-2.5 text-slate-200">${escapeHTML(r[c])}</td>`).join("")}</tr>`).join("")}
+                      </tbody>
+                    </table>
+                  </div>`
+                : `<div class="p-8 text-center text-xs text-slate-400">No files loaded yet.</div>`
+            }
+          </div>
+        `;
+      } else if (state.activeTab === "reports") {
+        viewport.innerHTML = `
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg font-bold text-white">AI Intelligence Executive Report</h2>
+              ${renderExportToolbarHTML()}
+            </div>
+            <pre class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 whitespace-pre-wrap font-sans text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHTML(
+              state.aiReportMarkdown ||
+                (state.excelAnalysisResult
+                  ? `${state.excelAnalysisResult.verifiedFacts.join("\n")}\n\n${state.excelAnalysisResult.aiObservations}`
+                  : "Run AI Excel Analysis or Full Automation Pipeline to generate report.")
+            )}</pre>
+          </div>
+        `;
+      } else if (state.activeTab === "graph") {
+        viewport.innerHTML = `
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold text-white">Cross-File Relationship Map (${state.relationships.length})</h2>
+              <button onclick="runFullAutomationPipeline()" class="px-4 py-2 rounded-xl text-xs font-bold bg-violet-600 text-white cursor-pointer">Scan Relationships</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${
+                state.relationships.length === 0
+                  ? `<div class="p-6 text-xs text-slate-400">No cross-file links detected yet.</div>`
+                  : state.relationships
+                      .map(
+                        rel => `<div class="p-4 rounded-2xl bg-slate-950/90 border border-violet-500/35">
+                          <div class="text-xs font-mono font-bold text-violet-300">${escapeHTML(rel.entity)}</div>
+                          <div class="text-xs text-slate-300 mt-1">Linked Files: ${escapeHTML(rel.files.join(" ↔ "))} (${rel.count} records)</div>
+                        </div>`
+                      )
+                      .join("")
+              }
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === "timeline") {
+        viewport.innerHTML = `
+          <div class="glass-panel rounded-3xl p-6 space-y-4">
+            <h2 class="text-lg font-bold text-white">Chronological Event Timeline (${state.timelineEvents.length})</h2>
+            <div class="space-y-3 border-l-2 border-cyan-500/40 pl-5">
+              ${
+                state.timelineEvents.length === 0
+                  ? `<div class="text-xs text-slate-400">No timeline events generated yet.</div>`
+                  : state.timelineEvents
+                      .map(
+                        ev => `<div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800">
+                          <div class="text-xs font-mono text-cyan-400">${escapeHTML(ev.timestamp)} • ${escapeHTML(ev.source)}</div>
+                          <div class="text-sm font-bold text-white mt-0.5">${escapeHTML(ev.title)}</div>
+                          <div class="text-xs text-slate-400">Actor/Entity: ${escapeHTML(ev.actor)}</div>
+                        </div>`
+                      )
+                      .join("")
+              }
+            </div>
+          </div>
+        `;
+      } else {
+        viewport.innerHTML = renderOverviewAndDashboardHTML();
+        setTimeout(initNeuralCoreCanvas, 30);
+      }
+
+      if (typeof lucide !== "undefined") {
+        lucide.createIcons();
+      }
+    }
+
+    // ========================================================================
+    // INITIALIZE APPLICATION ON DOM READY
+    // ========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      logActivity("AI Automation Assistant Platform (Standalone HTML5) initialized", "success", false);
+      renderApp();
+    });
+  </script>
+</body>
+</html>
